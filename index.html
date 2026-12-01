@@ -1,83 +1,1493 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Фо Вьетнам — кафе вьетнамской кухни в Якутске: супы фо и бун, жареная лапша, рис, нэмы. Меню, цены, адрес."><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Фо Вьетнам — вьетнамская кухня в Якутске</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fbf6ee;--card:#fff;--ink:#231f1c;--mute:#6b625a;--line:#e6dccd;--red:#d8381a;--yel:#ffcf33;--char:#1d1b19;--plate:#f3ebdd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#23201d;--ink:#f4ede3;--mute:#a79d91;--line:#3a3530;--plate:#2d2925;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171513;--card:#23201d;--ink:#f4ede3;--mute:#a79d91;--line:#3a3530;--plate:#2d2925;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Golos Text",system-ui,sans-serif}
-h1,h2,h3,.logo{font-family:Unbounded,"Arial Black",sans-serif;margin:0}
-a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--char);color:#fff}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--char);z-index:30}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{color:var(--red);font-size:20px;text-decoration:none;font-weight:700}.logo b{color:#fff;font-weight:700}
-nav{display:flex;gap:20px;font-size:15px}nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--yel)}
-.hero{background:var(--char);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding-top:48px;padding-bottom:56px}
-.hero h1{font-size:clamp(38px,7vw,76px);line-height:1;color:var(--yel)}
-.hero p{font-size:19px;max-width:30em;color:#e6ddd1;margin:20px 0 28px}
-.btn{display:inline-block;background:var(--red);color:#fff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600}
-button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}.btn:hover{background:#ef4a2b}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.hero .pic{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.dish{margin:0;text-align:center}.dish:nth-child(2){margin-top:36px}.dish .disc{display:grid;place-items:center}.dish img{width:100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}.dish figcaption{margin-top:16px;font:600 15px/1.3 Unbounded,sans-serif}.dish figcaption small{display:block;margin-top:4px;font:400 14px "Golos Text",sans-serif;color:#cfc5b8}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.about p{margin:0 0 14px;max-width:38em}.facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0}.facts dt{font:600 13px Unbounded,sans-serif;color:var(--red);margin-top:14px}.facts dt:first-child{margin-top:0}.facts dd{margin:2px 0 0}.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}.regions div{border-left:4px solid var(--red);padding:4px 0 4px 16px}.regions h3{font-size:15px;margin-bottom:6px}.regions p{margin:0;font-size:15px;color:var(--mute)}@media(max-width:760px){.about{grid-template-columns:1fr}.dish:nth-child(2){margin-top:20px}}
-section{padding:56px 0}h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}.lead{color:var(--mute);margin:0 0 28px;max-width:40em}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.chips button{font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--char);color:var(--yel);border-color:var(--char)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
-.card .ph{background:#fff;aspect-ratio:1/1}.card .ph img{display:block;width:100%;height:100%;object-fit:contain}.card .ph0{background:var(--plate);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:16px}
-.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:15px;line-height:1.3}.card p{margin:0;font-size:14px;color:var(--mute)}
-.meta{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute)}
-.price{font:700 20px Unbounded,sans-serif;color:var(--red)}
-.hit{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font:700 12px Unbounded,sans-serif;padding:4px 10px;border-radius:6px;transform:rotate(-4deg)}
-.cat{margin:0 0 16px;font-size:20px}.cat:not(:first-child){margin-top:40px}
-.pages{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pages img{width:100%;border-radius:12px;display:block}
-.dark{background:var(--char);color:#fff}.dark .lead{color:#cfc5b8}
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.contacts h3{font-size:15px;color:var(--yel);margin-bottom:6px}
-.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:stretch}.loc h3{font-size:15px;color:var(--red);margin:18px 0 4px}.loc h3:first-child{margin-top:0}.loc p{margin:0}.loc .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.alt:hover{background:var(--ink);color:var(--bg)}.map{display:block;position:relative;min-height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none}.map svg{position:absolute;inset:0;width:100%;height:100%}.map .bg{fill:var(--plate)}.map .rd{stroke:var(--card);stroke-width:14;fill:none}.map .rd2{stroke:var(--card);stroke-width:7;fill:none}.map .blk{fill:var(--line);opacity:.6}.map .lab{position:absolute;left:16px;bottom:16px;right:16px;background:var(--char);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px}.map .lab b{display:block;color:var(--yel)}@media(max-width:760px){.loc{grid-template-columns:1fr}}footer{background:#100f0e;color:#a79d91;text-align:center;padding:24px 20px;font-size:14px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{min-height:260px}.pages{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:760px){
-html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
-header .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-top:8px;padding-bottom:6px}
-.logo{font-size:18px}
-nav{width:100%;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding:4px 0 6px;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card{border-radius:12px}
-.card .in{padding:10px 10px 12px;gap:4px}
-.card h3{font-size:13px}
-.card p{font-size:12px;line-height:1.4}
-.meta{font-size:12px;padding-top:6px;gap:4px;flex-wrap:wrap}
-.price{font-size:15px}
-.hit{top:6px;left:6px;font-size:10px;padding:3px 7px}
-.wrap{padding:0 14px}
-.cat{font-size:17px}
-.chips{gap:6px;margin-bottom:20px}
-.chips button{padding:6px 10px;font-size:13px}
-}
-</style></head><body>
-<header><div class="wrap"><a class="logo" href="#top">Phở <b>Vietnam</b></a><nav><a href="#menu">Меню</a><a href="#about">О Вьетнаме</a><a href="#pdf">Меню целиком</a><a href="#contacts">Контакты</a></nav></div></header>
-<div class="hero" id="top"><div class="wrap"><div><h1>Фо Вьетнам</h1><p>Вьетнамская кухня в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p><a class="btn" href="#menu">Смотреть меню</a></div>
-<div class="pic"><figure class="dish"><div class="disc"><img id="h1" alt="Суп Фо Бо"></div></figure><figure class="dish"><div class="disc"><img id="h2" alt="Суп Том Ям"></div></figure></div></div></div>
-<section id="menu"><div class="wrap"><h2>Меню</h2><p class="lead">Цены указаны в рублях. Выберите раздел или посмотрите хиты кафе.</p><div class="chips" id="chips"></div><div id="out"></div></div></section>
-<section id="about"><div class="wrap"><h2>О Вьетнаме и вьетнамской кухне</h2><p class="lead">Немного о стране, откуда пришли блюда нашего меню.</p><div class="about"><div><p>Вьетнам расположен в Юго-Восточной Азии и тянется вдоль побережья Южно-Китайского моря. Столица страны — Ханой, крупнейший город — Хошимин. Тёплый влажный климат и плодородные дельты рек дают вдоволь риса, свежей зелени, овощей и морепродуктов.</p><p>Основа вьетнамской кухни — рис в разных видах: варёный, жареный, в форме лапши и тонкой бумаги для рулетов. К нему подают много свежих трав, ростки бобов, лайм и острый перец. Вкус строится на балансе кислого, сладкого, солёного, острого и горького, а главная приправа — рыбный соус.</p><p>Самое известное блюдо — суп фо. Его родина — север страны, а настоящий фо держится на прозрачном бульоне, который варят на косточках много часов. Лапшу, мясо и зелень подают в большой миске, а соус, лайм и перец каждый добавляет по вкусу.</p></div><dl class="facts"><dt>Столица</dt><dd>Ханой</dd><dt>Крупнейший город</dt><dd>Хошимин</dd><dt>Основа кухни</dt><dd>Рис, рисовая лапша, свежая зелень, рыбный соус</dd><dt>Визитная карточка</dt><dd>Суп фо, бун ча, нэмы, летние рулеты гой куон</dd><dt>Вьетнамский кофе</dt><dd>Крепкий, фильтрованный, часто со сгущённым молоком</dd></dl></div><div class="regions"><div><h3>Север</h3><p>Сдержанные, нежные вкусы. Отсюда пришли фо, бун ча и ханойские нэмы.</p></div><div><h3>Центр</h3><p>Более острая и насыщенная кухня с яркими специями.</p></div><div><h3>Юг</h3><p>Сладковатые вкусы, много свежей зелени, фруктов и кокосового молока.</p></div></div></div></section><section id="pdf" class="dark"><div class="wrap"><h2>Меню целиком</h2><p class="lead">Страницы печатного меню кафе. Скачайте меню в PDF или посмотрите страницы ниже.</p><p><a class="btn" id="dl" href="Menu_Pho_Vietnam.pdf" download="Menu_Pho_Vietnam.pdf">Скачать меню (PDF)</a></p><div class="pages"><img src="menu-1.jpg" loading="lazy" decoding="async" alt="Меню, страница 1: супы, национальные блюда, жареная лапша"><img src="menu-2.jpg" loading="lazy" decoding="async" alt="Меню, страница 2: лапша, рис, салаты, напитки"></div></div></section>
-<section id="contacts"><div class="wrap"><h2>Как нас найти</h2><p class="lead">Кафе вьетнамской кухни «Фо Вьетнам», город Якутск.</p><div class="loc"><div><h3>Адрес</h3><p>Якутск, ТРК «Ураса Молл», 3 этаж<br>улица Автострада 50 лет Октября, 6</p><h3>Часы работы</h3><p>Ежедневно с 10:00 до 21:00</p><div class="btns"><a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener">Построить маршрут</a><a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener">Открыть в 2ГИС</a></div></div><a class="map" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" aria-label="Открыть кафе «Фо Вьетнам» на карте 2ГИС"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="bg" width="400" height="300"/><rect class="blk" x="20" y="20" width="120" height="90" rx="6"/><rect class="blk" x="260" y="20" width="120" height="70" rx="6"/><rect class="blk" x="30" y="170" width="110" height="100" rx="6"/><rect class="blk" x="270" y="190" width="110" height="80" rx="6"/><path class="rd" d="M0 140H400"/><path class="rd" d="M200 0V300"/><path class="rd2" d="M0 60H200M200 230H400M80 140V300M320 0V140"/><path d="M200 112c-15 0-27 12-27 27 0 20 27 46 27 46s27-26 27-46c0-15-12-27-27-27z" fill="#d8381a" stroke="#fff" stroke-width="4"/><circle cx="200" cy="139" r="9" fill="#fff"/></svg><span class="lab"><b>Фо Вьетнам</b>ТРК «Ураса Молл», 3 этаж. Нажмите, чтобы открыть карту 2ГИС</span></a></div></div></section>
-<footer>© Фо Вьетнам, Якутск. Вьетнамская кухня.</footer>
-<script>
-const IMG={"\u0412\u044c\u0435\u0442\u043d\u0430\u043c\u0441\u043a\u0438\u0439 \u043a\u043e\u0444\u0435 \u0441\u043e \u043b\u044c\u0434\u043e\u043c \u0438 \u043c\u043e\u043b\u043e\u043a\u043e\u043c": "img/p00.webp", "\u0421\u0443\u043f \u0422\u043e\u043c \u042f\u043c": "img/p01.webp", "\u0421\u0443\u043f \u0424\u043e \u0411\u043e": "img/p02.webp", "\u0421\u0443\u043f \u0424\u043e \u0411\u043e \u0422\u0430\u0439 \u041b\u0430\u043d": "img/p03.webp", "\u0421\u0443\u043f \u0424\u043e \u0413\u0430": "img/p04.webp", "\u0421\u0443\u043f \u0424\u043e \u0422\u043e\u043c": "img/p05.webp", "\u0421\u0443\u043f \u0411\u0443\u043d \u0411\u043e": "img/p06.webp", "\u0421\u0443\u043f \u0411\u0443\u043d \u0411\u043e \u0422\u0430\u0439 \u041b\u0430\u043d": "img/p07.webp", "\u0421\u0443\u043f \u0411\u0443\u043d \u0413\u0430": "img/p08.webp", "\u0421\u0443\u043f \u0411\u0443\u043d \u0422\u043e\u043c": "img/p09.webp", "\u0421\u0443\u043f \u041c\u044c\u0435\u043d \u0411\u043e \u0422\u0430\u0439 \u041b\u0430\u043d": "img/p10.webp", "\u0421\u0443\u043f \u041c\u044c\u0435\u043d \u0413\u0430": "img/p11.webp", "\u0421\u0443\u043f \u041c\u044c\u0435\u043d \u0422\u043e\u043c": "img/p12.webp", "\u0411\u0443\u043d \u0427\u0430 \u0425\u0430\u043d\u043e\u0439": "img/p13.webp", "\u0411\u0443\u043d \u041d\u044d\u043c \u0425\u0430\u043d\u043e\u0439": "img/p14.webp", "\u041d\u044d\u043c \u0425\u0430\u043d\u043e\u0439": "img/p15.webp", "\u0413\u043e\u0439 \u041a\u0443\u043e\u043d \u0422\u043e\u043c": "img/p16.webp", "\u041a\u043e\u043c \u0421\u0443\u043e\u043d \u0427\u0443\u0430 \u041d\u0433\u043e\u0442": "img/p17.webp", "\u0411\u0430\u043d\u044c \u0411\u0430\u043e": "img/p18.webp", "\u041c\u0438 \u0422\u043e\u043c \u0421\u0430\u043e \u0411\u043e": "img/p19.webp", "\u041c\u0438 \u0422\u043e\u043c \u0421\u0430\u043e \u0413\u0430": "img/p20.webp", "\u041c\u0438 \u0422\u043e\u043c \u0421\u0430\u043e \u0425\u0430\u0439 \u0428\u0430\u043d": "img/p21.webp", "\u041c\u044c\u0435\u043d \u0421\u0430\u043e \u0411\u043e": "img/p22.webp", "\u041c\u044c\u0435\u043d \u0421\u0430\u043e \u0413\u0430": "img/p23.webp", "\u041c\u044c\u0435\u043d \u0421\u0430\u043e \u0425\u0430\u0439 \u0428\u0430\u043d": "img/p24.webp", "\u0424\u043e \u0421\u0430\u043e \u0411\u043e": "img/p25.webp", "\u0424\u043e \u0421\u0430\u043e \u0413\u0430": "img/p26.webp", "\u0424\u043e \u0421\u0430\u043e \u0425\u0430\u0439 \u0428\u0430\u043d": "img/p27.webp", "\u041d\u0443\u0439 \u0421\u0430\u043e \u0411\u043e": "img/p28.webp", "\u041d\u0443\u0439 \u0421\u0430\u043e \u0413\u0430": "img/p29.webp", "\u041d\u0443\u0439 \u0421\u0430\u043e \u0425\u0430\u0439 \u0428\u0430\u043d": "img/p30.webp", "\u041a\u043e\u043c \u0420\u0430\u043d\u0433 \u0427\u044b\u043d\u0433": "img/p31.webp", "\u041a\u043e\u043c \u0420\u0430\u043d\u0433 \u0411\u043e": "img/p32.webp", "\u041a\u043e\u043c \u0420\u0430\u043d\u0433 \u0413\u0430": "img/p33.webp", "\u041a\u043e\u043c \u0420\u0430\u043d\u0433 \u0425\u0430\u0439 \u0428\u0430\u043d": "img/p34.webp", "\u0421\u0430\u043b\u0430\u0442 \u0411\u043e": "img/p35.webp", "\u0421\u0430\u043b\u0430\u0442 \u0413\u0430": "img/p36.webp", "\u0424\u043e\u043d\u0433 \u0422\u043e\u043c": "img/p37.webp", "\u041c\u0430\u043d\u0433\u043e\u0432\u044b\u0439 \u0441\u043c\u0443\u0437\u0438": "img/p38.webp", "\u0410\u043d\u0430\u043d\u0430\u0441\u043e\u0432\u044b\u0439 \u0441\u043c\u0443\u0437\u0438": "img/p39.webp", "\u0410\u0432\u043e\u043a\u0430\u0434\u043e\u0432\u044b\u0439 \u0441\u043c\u0443\u0437\u0438": "img/p40.webp", "\u0427\u0430\u0439 \u0441 \u0448\u0430\u0440\u0438\u043a\u0430\u043c\u0438": "img/p41.webp", "\u041c\u043e\u043b\u043e\u0447\u043d\u044b\u0439 \u043a\u043e\u0444\u0435": "img/p42.webp", "\u0412\u044c\u0435\u0442\u043d\u0430\u043c\u0441\u043a\u0438\u0439 \u043a\u043e\u0444\u0435": "img/p43.webp", "\u0412\u044c\u0435\u0442\u043d\u0430\u043c\u0441\u043a\u0438\u0439 \u043a\u043e\u0444\u0435 3 \u0432 1": "img/p44.webp", "\u0427\u0451\u0440\u043d\u044b\u0439 \u0447\u0430\u0439": "img/p45.webp", "\u0417\u0435\u043b\u0451\u043d\u044b\u0439 \u0447\u0430\u0439": "img/p46.webp", "\u0427\u0430\u0439 ACTIS\u00d4": "img/p47.webp", "hero1": "img/p48.webp", "hero2": "img/p49.webp"},D={"soup": ["Супы", [["Суп Том Ям", "Бульон, креветки, кальмары, грибы, морковь, лук, кокосовое молоко, рис", "≈ 500 мл", 600, "Суп Том Ям", 1], ["Суп Фо Бо", "Рисовая лапша, говядина, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 500, "Суп Фо Бо", 1], ["Суп Фо Бо Тай Лан", "Рисовая лапша, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 550, "Суп Фо Бо Тай Лан", 0], ["Суп Фо Га", "Рисовая лапша, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 500, "Суп Фо Га", 0], ["Суп Фо Том", "Рисовая лапша, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 600, "Суп Фо Том", 0], ["Суп Бун Бо", "Рисовая вермишель, говядина, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 500, "Суп Бун Бо", 0], ["Суп Бун Бо Тай Лан", "Рисовая вермишель, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 550, "Суп Бун Бо Тай Лан", 0], ["Суп Бун Га", "Рисовая вермишель, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 500, "Суп Бун Га", 0], ["Суп Бун Том", "Рисовая вермишель, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 600, "Суп Бун Том", 0], ["Суп Мьен Бо Тай Лан", "Стеклянная лапша, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 550, "Суп Мьен Бо Тай Лан", 0], ["Суп Мьен Га", "Стеклянная лапша, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 500, "Суп Мьен Га", 0], ["Суп Мьен Том", "Стеклянная лапша, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов", "≈ 800 мл", 600, "Суп Мьен Том", 0]]], "nat": ["Национальные блюда", [["Бун Ча Ханой", "Рисовая вермишель, свинина на гриле, ростки бобов, листовой салат, огурец, кисло-сладкий соус", "", 600, "Бун Ча Ханой", 0], ["Бун Нэм Ханой", "Рисовая вермишель, рулетики из рисовой бумаги (стеклянная лапша, яйца, свиной фарш, овощи, ростки бобов), огурец, ростки бобов, кисло-сладкий соус", "", 450, "Бун Нэм Ханой", 1], ["Нэм Ханой", "Рулетики из рисовой бумаги (стеклянная лапша, яйца, свиной фарш, овощи, ростки бобов), огурец, кисло-сладкий соус", "", 350, "Нэм Ханой", 0], ["Гой Куон Том", "Рисовая бумага, рисовая вермишель, креветки, яйца, свинина, овощи, кисло-сладкий соус", "1 шт.", 200, "Гой Куон Том", 1], ["Ком Суон Чуа Нгот", "Свиная корейка без костей, обжаренная в кисло-сладком соусе, подаётся с паровым рисом и салатом из капусты, огурцов, ростков бобов", "≈ 400 г", 450, "Ком Суон Чуа Нгот", 1], ["Бань Бао", "Паровая булочка с начинкой из свинины, грибов, стеклянной лапши, куриных яиц, зелёного лука и кинзы", "≈ 130 г", 150, "Бань Бао", 1]]], "noo": ["Жареная лапша и макароны", [["Ми Том Сао Бо", "Пшеничная лапша, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Ми Том Сао Бо", 0], ["Ми Том Сао Га", "Пшеничная лапша, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Ми Том Сао Га", 0], ["Ми Том Сао Хай Шан", "Пшеничная лапша, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 500, "Ми Том Сао Хай Шан", 0], ["Мьен Сао Бо", "Стеклянная лапша, говядина, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Мьен Сао Бо", 0], ["Мьен Сао Га", "Стеклянная лапша, курица, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Мьен Сао Га", 0], ["Мьен Сао Хай Шан", "Стеклянная лапша, креветки, кальмары, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 500, "Мьен Сао Хай Шан", 0], ["Фо Сао Бо", "Рисовая лапша, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Фо Сао Бо", 0], ["Фо Сао Га", "Рисовая лапша, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Фо Сао Га", 0], ["Фо Сао Хай Шан", "Рисовая лапша, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 500, "Фо Сао Хай Шан", 0], ["Нуй Сао Бо", "Макароны рожки, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Нуй Сао Бо", 0], ["Нуй Сао Га", "Макароны рожки, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 450, "Нуй Сао Га", 0], ["Нуй Сао Хай Шан", "Макароны рожки, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец", "≈ 400 г", 500, "Нуй Сао Хай Шан", 0]]], "rice": ["Жареный рис", [["Ком Ранг Чынг", "Жареный рис, яйца, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец", "≈ 350 г", 400, "Ком Ранг Чынг", 0], ["Ком Ранг Бо", "Жареный рис, яйца, говядина, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец", "≈ 400 г", 450, "Ком Ранг Бо", 0], ["Ком Ранг Га", "Жареный рис, яйца, курица, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец", "≈ 400 г", 450, "Ком Ранг Га", 0], ["Ком Ранг Хай Шан", "Жареный рис, яйца, креветки, кальмары, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец", "≈ 400 г", 500, "Ком Ранг Хай Шан", 0]]], "sal": ["Салаты и закуски", [["Салат Бо", "Говядина, морковь, капуста, огурец, лук, ростки бобов, кинза, кисло-сладкий соус", "≈ 400 г", 400, "Салат Бо", 0], ["Салат Га", "Курица, морковь, капуста, огурец, лук, ростки бобов, кинза, кисло-сладкий соус", "≈ 400 г", 400, "Салат Га", 0], ["Фонг Том", "Креветочные чипсы, 10 шт.", "", 100, "Фонг Том", 0]]], "dr": ["Напитки", [["Манговый смузи", "Свежемороженое манго, молоко, сгущенка, сахар, лёд", "≈ 330 мл", 250, "Манговый смузи", 0], ["Ананасовый смузи", "Свежемороженый ананас, молоко, сгущенка, сахар, лёд", "≈ 330 мл", 250, "Ананасовый смузи", 0], ["Авокадовый смузи", "Свежемороженое авокадо, молоко, сгущенка, сахар, лёд", "≈ 330 мл", 250, "Авокадовый смузи", 0], ["Чай с шариками", "Чай, сухое молоко, тапиока, сахар, лёд", "≈ 330 мл", 350, "Чай с шариками", 0], ["Молочный кофе", "Фильтрованный кофе, молоко, сгущенка, лёд", "≈ 330 мл", 300, "Молочный кофе", 0], ["Вьетнамский кофе", "Фильтрованный кофе", "", 200, "Вьетнамский кофе", 0], ["Вьетнамский кофе 3 в 1", "Кофе G7 3 в 1 Чунг Нгуен", "≈ 200 мл", 60, "Вьетнамский кофе 3 в 1", 0], ["Вьетнамский кофе со льдом и молоком", "Кофе G7 3 в 1 Чунг Нгуен, молоко, лёд", "≈ 330 мл", 150, "Вьетнамский кофе со льдом и молоком", 0], ["Чёрный чай", "Горячий чай", "≈ 330 мл", 50, "Чёрный чай", 0], ["Зелёный чай", "Вьетнамский зелёный чай Тхай Нгуен", "≈ 330 мл", 50, "Зелёный чай", 0], ["Чай ACTISÔ", "Вьетнамский чай из артишока", "≈ 330 мл", 50, "Чай ACTISÔ", 0]]]};
-document.getElementById('h1').src=IMG.hero1;document.getElementById('h2').src=IMG.hero2;
-const cats=Object.entries(D),chips=document.getElementById('chips'),out=document.getElementById('out');let cur='all';
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function card(i){const[n,d,w,p,im,h]=i;return`<article class="card">${h?'<span class="hit">ХИТ</span>':''}${im?`<div class="ph"><img src="${IMG[im]}" alt="${esc(n)}" width="480" height="480" loading="lazy" decoding="async"></div>`:'<div class="ph ph0">Фото скоро появится</div>'}<div class="in"><h3>${esc(n)}</h3><p>${esc(d)}</p><div class="meta"><span>${w}</span><span class="price">${p} ₽</span></div></div></article>`}
-function render(){let h='';if(cur==='hit'){h='<div class="grid">'+cats.flatMap(c=>c[1][1]).filter(i=>i[5]).map(card).join('')+'</div>'}
-else for(const[k,[t,l]]of cats){if(cur!=='all'&&cur!==k)continue;h+=`<h3 class="cat">${t}</h3><div class="grid">${l.map(card).join('')}</div>`}out.innerHTML=h;
-chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
-chips.innerHTML=[['all','Всё меню'],['hit','Хиты'],...cats.map(([k,v])=>[k,({nat:"Национальные блюда",noo:"Жареная лапша"})[k]||v[0]])].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
-chips.onclick=e=>{if(e.target.dataset.k){cur=e.target.dataset.k;render()}};render();
-document.getElementById('dl').addEventListener('click',async e=>{const a=e.currentTarget;e.preventDefault();const save=h=>{const l=document.createElement('a');l.href=h;l.download='Menu_Pho_Vietnam.pdf';document.body.appendChild(l);l.click();l.remove()};
-try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());save(u);setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(_){save(a.getAttribute('href'))}});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+
+<!--
+  ============================================================
+  САЙТ КАФЕ «ФО ВЬЕТНАМ»
+  ============================================================
+  Как устроен этот файл (сверху вниз):
+
+    1. <head>      — название вкладки, значки, шрифты, ДИЗАЙН (CSS)
+    2. <body>      — содержимое страницы по блокам:
+                       шапка → главный экран → меню → о Вьетнаме →
+                       меню целиком (PDF) → контакты → подвал
+    3. Скрипт №1   — ДАННЫЕ МЕНЮ (здесь меняют блюда и цены)
+    4. Скрипт №2   — код, который рисует карточки меню (обычно его не трогают)
+
+  Что где менять:
+    • Цены, блюда, описания, вес  → блок «ДАННЫЕ МЕНЮ» (ищите: ДАННЫЕ МЕНЮ)
+    • Адрес и часы работы          → блок «Контакты» (ищите: КОНТАКТЫ)
+    • Цвета сайта                  → в CSS, в самом начале (ищите: ЦВЕТА)
+    • Фотографии блюд              → папка img/, имя файла указано в данных меню
+  ============================================================
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Фо Вьетнам — кафе вьетнамской кухни в Якутске: супы фо и бун, жареная лапша, рис, нэмы. Меню, цены, адрес.">
+  <title>Фо Вьетнам — вьетнамская кухня в Якутске</title>
+
+  <!-- Значок во вкладке браузера -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Шрифты Google Fonts: Unbounded (заголовки) и Golos Text (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       ДИЗАЙН САЙТА (CSS)
+       Разделы: цвета → основа → шапка → главный экран → кнопки →
+       меню и карточки → о Вьетнаме → PDF-меню → контакты →
+       подвал → адаптация под телефон
+       ============================================================ */
+
+
+    /* ---------- ЦВЕТА И ОБЩИЕ НАСТРОЙКИ ----------
+       Цвета записаны в переменные: поменяете здесь — изменится везде.
+       Светлая тема — по умолчанию, тёмная включается автоматически,
+       если на устройстве выбрана тёмная тема. */
+    :root {
+      --bg:    #fbf6ee;   /* фон страницы */
+      --card:  #ffffff;   /* фон карточек */
+      --ink:   #231f1c;   /* основной цвет текста */
+      --mute:  #6b625a;   /* приглушённый текст (описания) */
+      --line:  #e6dccd;   /* линии и рамки */
+      --red:   #d8381a;   /* фирменный красный (цены, кнопки) */
+      --yel:   #ffcf33;   /* фирменный жёлтый (акценты) */
+      --char:  #1d1b19;   /* тёмный фон (шапка, главный экран) */
+      --plate: #f3ebdd;   /* фон заглушек и карты */
+
+      color-scheme: light;
+      box-sizing: border-box;
+      /* отступы под «чёлку» и системные панели телефона */
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Тёмная тема (включается автоматически) */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg:    #171513;
+        --card:  #23201d;
+        --ink:   #f4ede3;
+        --mute:  #a79d91;
+        --line:  #3a3530;
+        --plate: #2d2925;
+        color-scheme: dark;
+      }
+    }
+
+    /* Тёмная тема, включённая вручную */
+    :root[data-theme="dark"] {
+      --bg:    #171513;
+      --card:  #23201d;
+      --ink:   #f4ede3;
+      --mute:  #a79d91;
+      --line:  #3a3530;
+      --plate: #2d2925;
+      color-scheme: dark;
+    }
+
+
+    /* ---------- ОСНОВА ---------- */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* чтобы заголовок раздела не прятался под шапкой при переходе по ссылке */
+      scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.55 "Golos Text", system-ui, sans-serif;
+    }
+
+    /* Закрашивает область «чёлки» телефона цветом шапки */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--char);
+      z-index: 30;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: Unbounded, "Arial Black", sans-serif;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Контейнер: ограничивает ширину содержимого и центрирует его */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    h2 {
+      font-size: clamp(24px, 4vw, 36px);
+      margin-bottom: 8px;
+    }
+
+    /* Пояснительный текст под заголовком раздела */
+    .lead {
+      color: var(--mute);
+      margin: 0 0 28px;
+      max-width: 40em;
+    }
+
+    /* Тёмный раздел (используется для «Меню целиком») */
+    .dark {
+      background: var(--char);
+      color: #fff;
+    }
+
+    .dark .lead {
+      color: #cfc5b8;
+    }
+
+
+    /* ---------- ШАПКА И НАВИГАЦИЯ ---------- */
+    header {
+      position: sticky;           /* шапка остаётся наверху при прокрутке */
+      top: env(safe-area-inset-top, 0px);
+      z-index: 20;
+      background: var(--char);
+      color: #fff;
+    }
+
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .logo {
+      color: var(--red);
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo b {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      opacity: .85;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--yel);
+    }
+
+
+    /* ---------- КНОПКИ ---------- */
+    .btn {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    button.btn {
+      border: 0;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #ef4a2b;
+    }
+
+    /* Контурная кнопка («Открыть в 2ГИС») */
+    .btn.alt {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+
+    .btn.alt:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Рамка при выборе клавишей Tab (для удобства доступа) */
+    .btn:focus-visible,
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--yel);
+      outline-offset: 2px;
+    }
+
+
+    /* ---------- ГЛАВНЫЙ ЭКРАН ---------- */
+    .hero {
+      background: var(--char);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;   /* текст слева, фото справа */
+      gap: 20px;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 56px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1;
+      color: var(--yel);
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 30em;
+      color: #e6ddd1;
+      margin: 20px 0 28px;
+    }
+
+    /* Два блюда справа на главном экране */
+    .hero .pic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .dish {
+      margin: 0;
+      text-align: center;
+    }
+
+    .dish:nth-child(2) {
+      margin-top: 36px;           /* второе блюдо чуть ниже первого */
+    }
+
+    .dish .disc {
+      display: grid;
+      place-items: center;
+    }
+
+    .dish img {
+      width: 100%;
+      filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .55));
+    }
+
+
+    /* ---------- МЕНЮ: КНОПКИ-ФИЛЬТРЫ ---------- */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .chips button {
+      font: inherit;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Выбранный фильтр */
+    .chips button[aria-pressed=true] {
+      background: var(--char);
+      color: var(--yel);
+      border-color: var(--char);
+    }
+
+
+    /* ---------- МЕНЮ: КАРТОЧКИ БЛЮД ---------- */
+
+    /* Заголовок категории («Супы», «Напитки» и т. д.) */
+    .cat {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+
+    .cat:not(:first-child) {
+      margin-top: 40px;
+    }
+
+    /* Сетка карточек: на компьютере сколько поместится по 245px и шире */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* Область с фотографией: всегда квадрат на белом фоне */
+    .card .ph {
+      background: #fff;
+      aspect-ratio: 1 / 1;
+    }
+
+    .card .ph img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Заглушка, если у блюда ещё нет фото */
+    .card .ph0 {
+      display: grid;
+      place-items: center;
+      background: var(--plate);
+      color: var(--mute);
+      font-size: 14px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Текстовая часть карточки */
+    .card .in {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+      padding: 14px 16px 16px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* Строка «вес — цена» внизу карточки */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .price {
+      font: 700 20px Unbounded, sans-serif;
+      color: var(--red);
+    }
+
+    /* Красная метка «ХИТ» */
+    .hit {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: #fff;
+      font: 700 12px Unbounded, sans-serif;
+      padding: 4px 10px;
+      border-radius: 6px;
+      transform: rotate(-4deg);
+    }
+
+
+    /* ---------- О ВЬЕТНАМЕ ---------- */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about p {
+      margin: 0 0 14px;
+      max-width: 38em;
+    }
+
+    /* Карточка «Коротко о Вьетнаме» */
+    .facts {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 0;
+    }
+
+    .facts dt {
+      font: 600 13px Unbounded, sans-serif;
+      color: var(--red);
+      margin-top: 14px;
+    }
+
+    .facts dt:first-child {
+      margin-top: 0;
+    }
+
+    .facts dd {
+      margin: 2px 0 0;
+    }
+
+    /* Три региона: Север, Центр, Юг */
+    .regions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .regions div {
+      border-left: 4px solid var(--red);
+      padding: 4px 0 4px 16px;
+    }
+
+    .regions h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .regions p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--mute);
+    }
+
+
+    /* ---------- МЕНЮ ЦЕЛИКОМ (PDF И СТРАНИЦЫ) ---------- */
+    .pages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .pages img {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+
+    /* ---------- КОНТАКТЫ И КАРТА ---------- */
+    .loc {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;   /* слева адрес, справа карта */
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .loc h3 {
+      font-size: 15px;
+      color: var(--red);
+      margin: 18px 0 4px;
+    }
+
+    .loc h3:first-child {
+      margin-top: 0;
+    }
+
+    .loc p {
+      margin: 0;
+    }
+
+    .loc .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* Нарисованная «карта»-ссылка на 2ГИС */
+    .map {
+      display: block;
+      position: relative;
+      min-height: 300px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .map svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map .bg   { fill: var(--plate); }
+    .map .rd   { stroke: var(--card); stroke-width: 14; fill: none; }  /* главные улицы */
+    .map .rd2  { stroke: var(--card); stroke-width: 7;  fill: none; }  /* малые улицы */
+    .map .blk  { fill: var(--line); opacity: .6; }                     /* кварталы */
+
+    /* Подпись на карте */
+    .map .lab {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: var(--char);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .map .lab b {
+      display: block;
+      color: var(--yel);
+    }
+
+
+    /* ---------- ПОДВАЛ ---------- */
+    footer {
+      background: #100f0e;
+      color: #a79d91;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+    }
+
+
+    /* ---------- ОТКЛЮЧЕНИЕ АНИМАЦИИ (по настройкам устройства) ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+
+    /* ============================================================
+       АДАПТАЦИЯ ПОД ТЕЛЕФОН (экраны уже 760px)
+       Эти правила переопределяют всё, что выше.
+       ============================================================ */
+    @media (max-width: 760px) {
+
+      html {
+        scroll-padding-top: calc(84px + env(safe-area-inset-top, 0px));
+      }
+
+      .wrap {
+        padding: 0 14px;
+      }
+
+      /* Шапка в две строки: сверху логотип, под ним меню */
+      header .wrap {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding-top: 8px;
+        padding-bottom: 6px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      nav {
+        width: 100%;
+        gap: 18px;
+        font-size: 14px;
+        overflow-x: auto;          /* если не помещается — прокрутка пальцем */
+        white-space: nowrap;
+        padding: 4px 0 6px;
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Главный экран: фото под текстом */
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero .pic {
+        min-height: 260px;
+      }
+
+      .dish:nth-child(2) {
+        margin-top: 20px;
+      }
+
+      /* Кнопки-фильтры мельче, чтобы уместились в 3 строки */
+      .chips {
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      .chips button {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      .cat {
+        font-size: 17px;
+      }
+
+      /* Карточки блюд: по две в ряд, мельче шрифты */
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        border-radius: 12px;
+      }
+
+      .card .in {
+        padding: 10px 10px 12px;
+        gap: 4px;
+      }
+
+      .card h3 {
+        font-size: 13px;
+      }
+
+      .card p {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .meta {
+        flex-wrap: wrap;
+        gap: 4px;
+        padding-top: 6px;
+        font-size: 12px;
+      }
+
+      .price {
+        font-size: 15px;
+      }
+
+      .hit {
+        top: 6px;
+        left: 6px;
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+
+      /* Остальные блоки в одну колонку */
+      .about,
+      .loc,
+      .pages {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- ==================== ШАПКА С МЕНЮ НАВИГАЦИИ ==================== -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">Phở <b>Vietnam</b></a>
+      <nav>
+        <a href="#menu">Меню</a>
+        <a href="#about">О Вьетнаме</a>
+        <a href="#pdf">Меню целиком</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ==================== ГЛАВНЫЙ ЭКРАН ==================== -->
+  <div class="hero" id="top">
+    <div class="wrap">
+
+      <!-- Текст слева -->
+      <div>
+        <h1>Фо Вьетнам</h1>
+        <p>Вьетнамская кухня в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p>
+        <a class="btn" href="#menu">Смотреть меню</a>
+      </div>
+
+      <!-- Два блюда справа -->
+      <div class="pic">
+        <figure class="dish">
+          <div class="disc"><img src="img/hero-pho-bo.webp" alt="Суп Фо Бо"></div>
+        </figure>
+        <figure class="dish">
+          <div class="disc"><img src="img/hero-tom-yam.webp" alt="Суп Том Ям"></div>
+        </figure>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== МЕНЮ ====================
+       Кнопки-фильтры и карточки блюд создаются скриптом
+       из данных внизу страницы (блок «ДАННЫЕ МЕНЮ»). -->
+  <section id="menu">
+    <div class="wrap">
+      <h2>Меню</h2>
+      <p class="lead">Цены указаны в рублях. Выберите раздел или посмотрите хиты кафе.</p>
+      <div class="chips" id="chips"></div>   <!-- сюда попадают кнопки-фильтры -->
+      <div id="out"></div>                   <!-- сюда попадают карточки блюд -->
+    </div>
+  </section>
+
+
+  <!-- ==================== О ВЬЕТНАМЕ ==================== -->
+  <section id="about">
+    <div class="wrap">
+      <h2>О Вьетнаме и вьетнамской кухне</h2>
+      <p class="lead">Немного о стране, откуда пришли блюда нашего меню.</p>
+
+      <div class="about">
+
+        <!-- Текст слева -->
+        <div>
+          <p>Вьетнам расположен в Юго-Восточной Азии и тянется вдоль побережья Южно-Китайского моря. Столица страны — Ханой, крупнейший город — Хошимин. Тёплый влажный климат и плодородные дельты рек дают вдоволь риса, свежей зелени, овощей и морепродуктов.</p>
+          <p>Основа вьетнамской кухни — рис в разных видах: варёный, жареный, в форме лапши и тонкой бумаги для рулетов. К нему подают много свежих трав, ростки бобов, лайм и острый перец. Вкус строится на балансе кислого, сладкого, солёного, острого и горького, а главная приправа — рыбный соус.</p>
+          <p>Самое известное блюдо — суп фо. Его родина — север страны, а настоящий фо держится на прозрачном бульоне, который варят на косточках много часов. Лапшу, мясо и зелень подают в большой миске, а соус, лайм и перец каждый добавляет по вкусу.</p>
+        </div>
+
+        <!-- Карточка с короткими фактами справа -->
+        <dl class="facts">
+          <dt>Столица</dt>
+          <dd>Ханой</dd>
+          <dt>Крупнейший город</dt>
+          <dd>Хошимин</dd>
+          <dt>Основа кухни</dt>
+          <dd>Рис, рисовая лапша, свежая зелень, рыбный соус</dd>
+          <dt>Визитная карточка</dt>
+          <dd>Суп фо, бун ча, нэмы, летние рулеты гой куон</dd>
+          <dt>Вьетнамский кофе</dt>
+          <dd>Крепкий, фильтрованный, часто со сгущённым молоком</dd>
+        </dl>
+
+      </div>
+
+      <!-- Три региона -->
+      <div class="regions">
+        <div>
+          <h3>Север</h3>
+          <p>Сдержанные, нежные вкусы. Отсюда пришли фо, бун ча и ханойские нэмы.</p>
+        </div>
+        <div>
+          <h3>Центр</h3>
+          <p>Более острая и насыщенная кухня с яркими специями.</p>
+        </div>
+        <div>
+          <h3>Юг</h3>
+          <p>Сладковатые вкусы, много свежей зелени, фруктов и кокосового молока.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==================== МЕНЮ ЦЕЛИКОМ (PDF) ====================
+       Файлы Menu_Pho_Vietnam.pdf, menu-1.jpg и menu-2.jpg лежат
+       рядом с этим файлом. Чтобы обновить меню — замените их. -->
+  <section id="pdf" class="dark">
+    <div class="wrap">
+      <h2>Меню целиком</h2>
+      <p class="lead">Страницы печатного меню кафе. Скачайте меню в PDF или посмотрите страницы ниже.</p>
+
+      <p>
+        <a class="btn" id="dl" href="Menu_Pho_Vietnam.pdf" download="Menu_Pho_Vietnam.pdf">Скачать меню (PDF)</a>
+      </p>
+
+      <div class="pages">
+        <img src="menu-1.jpg" loading="lazy" decoding="async" alt="Меню, страница 1: супы, национальные блюда, жареная лапша">
+        <img src="menu-2.jpg" loading="lazy" decoding="async" alt="Меню, страница 2: лапша, рис, салаты, напитки">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== КОНТАКТЫ ====================
+       Здесь меняют адрес, часы работы и ссылки на 2ГИС. -->
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Как нас найти</h2>
+      <p class="lead">Кафе вьетнамской кухни «Фо Вьетнам», город Якутск.</p>
+
+      <div class="loc">
+
+        <!-- Адрес, часы работы, кнопки -->
+        <div>
+          <h3>Адрес</h3>
+          <p>Якутск, ТРК «Ураса Молл», 3 этаж<br>улица Автострада 50 лет Октября, 6</p>
+
+          <h3>Часы работы</h3>
+          <p>Ежедневно с 10:00 до 21:00</p>
+
+          <div class="btns">
+            <a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener">Построить маршрут</a>
+            <a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          </div>
+        </div>
+
+        <!-- Схематичная карта-ссылка (рисунок SVG) -->
+        <a class="map" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" aria-label="Открыть кафе «Фо Вьетнам» на карте 2ГИС">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect class="bg" width="400" height="300"/>
+
+            <!-- кварталы -->
+            <rect class="blk" x="20"  y="20"  width="120" height="90"  rx="6"/>
+            <rect class="blk" x="260" y="20"  width="120" height="70"  rx="6"/>
+            <rect class="blk" x="30"  y="170" width="110" height="100" rx="6"/>
+            <rect class="blk" x="270" y="190" width="110" height="80"  rx="6"/>
+
+            <!-- улицы -->
+            <path class="rd"  d="M0 140H400"/>
+            <path class="rd"  d="M200 0V300"/>
+            <path class="rd2" d="M0 60H200M200 230H400M80 140V300M320 0V140"/>
+
+            <!-- красная метка кафе -->
+            <path d="M200 112c-15 0-27 12-27 27 0 20 27 46 27 46s27-26 27-46c0-15-12-27-27-27z" fill="#d8381a" stroke="#fff" stroke-width="4"/>
+            <circle cx="200" cy="139" r="9" fill="#fff"/>
+          </svg>
+          <span class="lab"><b>Фо Вьетнам</b>ТРК «Ураса Молл», 3 этаж. Нажмите, чтобы открыть карту 2ГИС</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer>© Фо Вьетнам, Якутск. Вьетнамская кухня.</footer>
+
+
+  <!-- ============================================================
+       ДАННЫЕ МЕНЮ — ЗДЕСЬ МЕНЯЮТ БЛЮДА, ЦЕНЫ И ОПИСАНИЯ
+       ============================================================
+       Меню состоит из категорий. У каждой категории есть:
+         id        — внутреннее имя (латиницей, не менять без нужды)
+         title     — заголовок раздела на странице
+         chipLabel — надпись на кнопке-фильтре
+         items     — список блюд
+
+       У каждого блюда:
+         name        — название
+         description — состав
+         weight      — вес или объём (можно оставить '' если не нужно)
+         price       — цена в рублях (только число, без «₽»)
+         photo       — путь к фото в папке img/ (или null, если фото нет)
+         hit         — true, если нужна метка «ХИТ», иначе false
+
+       Как ДОБАВИТЬ блюдо: скопируйте любой блок { ... }, вставьте после
+       него (не забудьте запятую в конце) и поменяйте значения.
+       Как УДАЛИТЬ блюдо: удалите весь блок от { до }, включая запятую.
+       Кавычки в тексте не ставьте — они сломают данные.
+       ============================================================ -->
+  <script>
+    const MENU = [
+      /* ===== СУПЫ ===== */
+      {
+        id: "soups",
+        title: "Супы",
+        chipLabel: "Супы",
+        items: [
+          {
+            name: "Суп Том Ям",
+            description: "Бульон, креветки, кальмары, грибы, морковь, лук, кокосовое молоко, рис",
+            weight: "≈ 500 мл",
+            price: 600,
+            photo: "img/sup-tom-yam.webp",
+            hit: true,
+          },
+          {
+            name: "Суп Фо Бо",
+            description: "Рисовая лапша, говядина, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 500,
+            photo: "img/sup-fo-bo.webp",
+            hit: true,
+          },
+          {
+            name: "Суп Фо Бо Тай Лан",
+            description: "Рисовая лапша, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 550,
+            photo: "img/sup-fo-bo-tay-lan.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Фо Га",
+            description: "Рисовая лапша, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 500,
+            photo: "img/sup-fo-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Фо Том",
+            description: "Рисовая лапша, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 600,
+            photo: "img/sup-fo-tom.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Бун Бо",
+            description: "Рисовая вермишель, говядина, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 500,
+            photo: "img/sup-bun-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Бун Бо Тай Лан",
+            description: "Рисовая вермишель, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 550,
+            photo: "img/sup-bun-bo-tay-lan.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Бун Га",
+            description: "Рисовая вермишель, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 500,
+            photo: "img/sup-bun-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Бун Том",
+            description: "Рисовая вермишель, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 600,
+            photo: "img/sup-bun-tom.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Мьен Бо Тай Лан",
+            description: "Стеклянная лапша, говядина, обжаренная в рыбном соусе с чесноком, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 550,
+            photo: "img/sup-men-bo-tay-lan.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Мьен Га",
+            description: "Стеклянная лапша, филе из курицы, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 500,
+            photo: "img/sup-men-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Суп Мьен Том",
+            description: "Стеклянная лапша, креветки, говяжий бульон, лук, зелёный лук, кинза, ростки бобов",
+            weight: "≈ 800 мл",
+            price: 600,
+            photo: "img/sup-men-tom.webp",
+            hit: false,
+          },
+        ],
+      },
+
+      /* ===== НАЦИОНАЛЬНЫЕ БЛЮДА ===== */
+      {
+        id: "national",
+        title: "Национальные блюда",
+        chipLabel: "Национальные блюда",
+        items: [
+          {
+            name: "Бун Ча Ханой",
+            description: "Рисовая вермишель, свинина на гриле, ростки бобов, листовой салат, огурец, кисло-сладкий соус",
+            weight: "",
+            price: 600,
+            photo: "img/bun-cha-khanoy.webp",
+            hit: false,
+          },
+          {
+            name: "Бун Нэм Ханой",
+            description: "Рисовая вермишель, рулетики из рисовой бумаги (стеклянная лапша, яйца, свиной фарш, овощи, ростки бобов), огурец, ростки бобов, кисло-сладкий соус",
+            weight: "",
+            price: 450,
+            photo: "img/bun-nem-khanoy.webp",
+            hit: true,
+          },
+          {
+            name: "Нэм Ханой",
+            description: "Рулетики из рисовой бумаги (стеклянная лапша, яйца, свиной фарш, овощи, ростки бобов), огурец, кисло-сладкий соус",
+            weight: "",
+            price: 350,
+            photo: "img/nem-khanoy.webp",
+            hit: false,
+          },
+          {
+            name: "Гой Куон Том",
+            description: "Рисовая бумага, рисовая вермишель, креветки, яйца, свинина, овощи, кисло-сладкий соус",
+            weight: "1 шт.",
+            price: 200,
+            photo: "img/goy-kuon-tom.webp",
+            hit: true,
+          },
+          {
+            name: "Ком Суон Чуа Нгот",
+            description: "Свиная корейка без костей, обжаренная в кисло-сладком соусе, подаётся с паровым рисом и салатом из капусты, огурцов, ростков бобов",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/kom-suon-chua-ngot.webp",
+            hit: true,
+          },
+          {
+            name: "Бань Бао",
+            description: "Паровая булочка с начинкой из свинины, грибов, стеклянной лапши, куриных яиц, зелёного лука и кинзы",
+            weight: "≈ 130 г",
+            price: 150,
+            photo: "img/ban-bao.webp",
+            hit: true,
+          },
+        ],
+      },
+
+      /* ===== ЖАРЕНАЯ ЛАПША И МАКАРОНЫ ===== */
+      {
+        id: "noodles",
+        title: "Жареная лапша и макароны",
+        chipLabel: "Жареная лапша",
+        items: [
+          {
+            name: "Ми Том Сао Бо",
+            description: "Пшеничная лапша, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/mi-tom-sao-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Ми Том Сао Га",
+            description: "Пшеничная лапша, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/mi-tom-sao-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Ми Том Сао Хай Шан",
+            description: "Пшеничная лапша, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 500,
+            photo: "img/mi-tom-sao-khay-shan.webp",
+            hit: false,
+          },
+          {
+            name: "Мьен Сао Бо",
+            description: "Стеклянная лапша, говядина, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/men-sao-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Мьен Сао Га",
+            description: "Стеклянная лапша, курица, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/men-sao-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Мьен Сао Хай Шан",
+            description: "Стеклянная лапша, креветки, кальмары, чеснок, грибы, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 500,
+            photo: "img/men-sao-khay-shan.webp",
+            hit: false,
+          },
+          {
+            name: "Фо Сао Бо",
+            description: "Рисовая лапша, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/fo-sao-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Фо Сао Га",
+            description: "Рисовая лапша, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/fo-sao-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Фо Сао Хай Шан",
+            description: "Рисовая лапша, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 500,
+            photo: "img/fo-sao-khay-shan.webp",
+            hit: false,
+          },
+          {
+            name: "Нуй Сао Бо",
+            description: "Макароны рожки, говядина, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/nuy-sao-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Нуй Сао Га",
+            description: "Макароны рожки, курица, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/nuy-sao-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Нуй Сао Хай Шан",
+            description: "Макароны рожки, креветки, кальмары, чеснок, морковь, лук, зелёный лук, ростки бобов, пекинская капуста, огурец",
+            weight: "≈ 400 г",
+            price: 500,
+            photo: "img/nuy-sao-khay-shan.webp",
+            hit: false,
+          },
+        ],
+      },
+
+      /* ===== ЖАРЕНЫЙ РИС ===== */
+      {
+        id: "rice",
+        title: "Жареный рис",
+        chipLabel: "Жареный рис",
+        items: [
+          {
+            name: "Ком Ранг Чынг",
+            description: "Жареный рис, яйца, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец",
+            weight: "≈ 350 г",
+            price: 400,
+            photo: "img/kom-rang-chyng.webp",
+            hit: false,
+          },
+          {
+            name: "Ком Ранг Бо",
+            description: "Жареный рис, яйца, говядина, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/kom-rang-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Ком Ранг Га",
+            description: "Жареный рис, яйца, курица, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец",
+            weight: "≈ 400 г",
+            price: 450,
+            photo: "img/kom-rang-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Ком Ранг Хай Шан",
+            description: "Жареный рис, яйца, креветки, кальмары, чеснок, морковь, лук, зелёный лук, кукуруза сахарная, горошек, огурец",
+            weight: "≈ 400 г",
+            price: 500,
+            photo: "img/kom-rang-khay-shan.webp",
+            hit: false,
+          },
+        ],
+      },
+
+      /* ===== САЛАТЫ И ЗАКУСКИ ===== */
+      {
+        id: "salads",
+        title: "Салаты и закуски",
+        chipLabel: "Салаты и закуски",
+        items: [
+          {
+            name: "Салат Бо",
+            description: "Говядина, морковь, капуста, огурец, лук, ростки бобов, кинза, кисло-сладкий соус",
+            weight: "≈ 400 г",
+            price: 400,
+            photo: "img/salat-bo.webp",
+            hit: false,
+          },
+          {
+            name: "Салат Га",
+            description: "Курица, морковь, капуста, огурец, лук, ростки бобов, кинза, кисло-сладкий соус",
+            weight: "≈ 400 г",
+            price: 400,
+            photo: "img/salat-ga.webp",
+            hit: false,
+          },
+          {
+            name: "Фонг Том",
+            description: "Креветочные чипсы, 10 шт.",
+            weight: "",
+            price: 100,
+            photo: "img/fong-tom.webp",
+            hit: false,
+          },
+        ],
+      },
+
+      /* ===== НАПИТКИ ===== */
+      {
+        id: "drinks",
+        title: "Напитки",
+        chipLabel: "Напитки",
+        items: [
+          {
+            name: "Манговый смузи",
+            description: "Свежемороженое манго, молоко, сгущенка, сахар, лёд",
+            weight: "≈ 330 мл",
+            price: 250,
+            photo: "img/mangovyy-smuzi.webp",
+            hit: false,
+          },
+          {
+            name: "Ананасовый смузи",
+            description: "Свежемороженый ананас, молоко, сгущенка, сахар, лёд",
+            weight: "≈ 330 мл",
+            price: 250,
+            photo: "img/ananasovyy-smuzi.webp",
+            hit: false,
+          },
+          {
+            name: "Авокадовый смузи",
+            description: "Свежемороженое авокадо, молоко, сгущенка, сахар, лёд",
+            weight: "≈ 330 мл",
+            price: 250,
+            photo: "img/avokadovyy-smuzi.webp",
+            hit: false,
+          },
+          {
+            name: "Чай с шариками",
+            description: "Чай, сухое молоко, тапиока, сахар, лёд",
+            weight: "≈ 330 мл",
+            price: 350,
+            photo: "img/chay-s-sharikami.webp",
+            hit: false,
+          },
+          {
+            name: "Молочный кофе",
+            description: "Фильтрованный кофе, молоко, сгущенка, лёд",
+            weight: "≈ 330 мл",
+            price: 300,
+            photo: "img/molochnyy-kofe.webp",
+            hit: false,
+          },
+          {
+            name: "Вьетнамский кофе",
+            description: "Фильтрованный кофе",
+            weight: "",
+            price: 200,
+            photo: "img/vetnamskiy-kofe.webp",
+            hit: false,
+          },
+          {
+            name: "Вьетнамский кофе 3 в 1",
+            description: "Кофе G7 3 в 1 Чунг Нгуен",
+            weight: "≈ 200 мл",
+            price: 60,
+            photo: "img/vetnamskiy-kofe-3-v-1.webp",
+            hit: false,
+          },
+          {
+            name: "Вьетнамский кофе со льдом и молоком",
+            description: "Кофе G7 3 в 1 Чунг Нгуен, молоко, лёд",
+            weight: "≈ 330 мл",
+            price: 150,
+            photo: "img/vetnamskiy-kofe-so-ldom-i-molokom.webp",
+            hit: false,
+          },
+          {
+            name: "Чёрный чай",
+            description: "Горячий чай",
+            weight: "≈ 330 мл",
+            price: 50,
+            photo: "img/chernyy-chay.webp",
+            hit: false,
+          },
+          {
+            name: "Зелёный чай",
+            description: "Вьетнамский зелёный чай Тхай Нгуен",
+            weight: "≈ 330 мл",
+            price: 50,
+            photo: "img/zelenyy-chay.webp",
+            hit: false,
+          },
+          {
+            name: "Чай ACTISÔ",
+            description: "Вьетнамский чай из артишока",
+            weight: "≈ 330 мл",
+            price: 50,
+            photo: "img/chay-actis.webp",
+            hit: false,
+          },
+        ],
+      },
+    ];
+  </script>
+
+
+  <!-- ============================================================
+       КОД МЕНЮ — рисует кнопки-фильтры и карточки из данных выше.
+       Обычно его менять не нужно.
+       ============================================================ -->
+  <script>
+    const chipsBox = document.getElementById('chips');   // место для кнопок-фильтров
+    const menuBox  = document.getElementById('out');     // место для карточек
+    let currentFilter = 'all';                           // выбранный фильтр: all, hit или id категории
+
+    // Защита от случайных символов < и & в тексте
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    }
+
+    // Создаёт HTML одной карточки блюда
+    function renderCard(item) {
+      const hitBadge = item.hit ? '<span class="hit">ХИТ</span>' : '';
+
+      const photo = item.photo
+        ? `<div class="ph"><img src="${item.photo}" alt="${escapeHtml(item.name)}" width="480" height="480" loading="lazy" decoding="async"></div>`
+        : '<div class="ph ph0">Фото скоро появится</div>';
+
+      return `
+        <article class="card">
+          ${hitBadge}
+          ${photo}
+          <div class="in">
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.description)}</p>
+            <div class="meta">
+              <span>${item.weight}</span>
+              <span class="price">${item.price} ₽</span>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    // Показывает меню в соответствии с выбранным фильтром
+    function renderMenu() {
+      let html = '';
+
+      if (currentFilter === 'hit') {
+        // Фильтр «Хиты»: только блюда с hit: true
+        const hits = MENU.flatMap(category => category.items).filter(item => item.hit);
+        html = `<div class="grid">${hits.map(renderCard).join('')}</div>`;
+      } else {
+        // «Всё меню» или одна категория
+        for (const category of MENU) {
+          if (currentFilter !== 'all' && currentFilter !== category.id) continue;
+          html += `<h3 class="cat">${category.title}</h3>`;
+          html += `<div class="grid">${category.items.map(renderCard).join('')}</div>`;
+        }
+      }
+
+      menuBox.innerHTML = html;
+
+      // Подсвечиваем выбранную кнопку-фильтр
+      chipsBox.querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', button.dataset.filter === currentFilter);
+      });
+    }
+
+    // Кнопки-фильтры: «Всё меню», «Хиты» и по одной на каждую категорию
+    const filters = [
+      { id: 'all', label: 'Всё меню' },
+      { id: 'hit', label: 'Хиты' },
+      ...MENU.map(category => ({ id: category.id, label: category.chipLabel })),
+    ];
+
+    chipsBox.innerHTML = filters
+      .map(filter => `<button data-filter="${filter.id}">${filter.label}</button>`)
+      .join('');
+
+    chipsBox.onclick = event => {
+      if (event.target.dataset.filter) {
+        currentFilter = event.target.dataset.filter;
+        renderMenu();
+      }
+    };
+
+    renderMenu();
+  </script>
+
+
+  <!-- ============================================================
+       КНОПКА «СКАЧАТЬ МЕНЮ (PDF)»
+       Скачивает файл, не уходя со страницы.
+       ============================================================ -->
+  <script>
+    document.getElementById('dl').addEventListener('click', async event => {
+      const link = event.currentTarget;
+      event.preventDefault();
+
+      // Запускает сохранение файла по адресу
+      function save(url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Menu_Pho_Vietnam.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      try {
+        // Сначала загружаем файл в фоне и сохраняем
+        const response = await fetch(link.getAttribute('href'));
+        if (!response.ok) throw new Error('Файл не найден');
+        const blobUrl = URL.createObjectURL(await response.blob());
+        save(blobUrl);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      } catch (error) {
+        // Запасной вариант: обычное скачивание по ссылке
+        save(link.getAttribute('href'));
+      }
+    });
+  </script>
+
+</body>
+</html>
