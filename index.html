@@ -38,8 +38,25 @@ section{padding:56px 0}h2{font-size:clamp(24px,4vw,36px);margin-bottom:8px}.lead
 .dark{background:var(--char);color:#fff}.dark .lead{color:#cfc5b8}
 .contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.contacts h3{font-size:15px;color:var(--yel);margin-bottom:6px}
 .loc{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:stretch}.loc h3{font-size:15px;color:var(--red);margin:18px 0 4px}.loc h3:first-child{margin-top:0}.loc p{margin:0}.loc .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.alt:hover{background:var(--ink);color:var(--bg)}.map{display:block;position:relative;min-height:300px;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none}.map svg{position:absolute;inset:0;width:100%;height:100%}.map .bg{fill:var(--plate)}.map .rd{stroke:var(--card);stroke-width:14;fill:none}.map .rd2{stroke:var(--card);stroke-width:7;fill:none}.map .blk{fill:var(--line);opacity:.6}.map .lab{position:absolute;left:16px;bottom:16px;right:16px;background:var(--char);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px}.map .lab b{display:block;color:var(--yel)}@media(max-width:760px){.loc{grid-template-columns:1fr}}footer{background:#100f0e;color:#a79d91;text-align:center;padding:24px 20px;font-size:14px}
-@media(max-width:760px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.hero .pic{min-height:260px}.pages{grid-template-columns:1fr}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .pic{min-height:260px}.pages{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.card{border-radius:10px}.card .in{padding:6px 6px 8px;gap:2px}.card h3{font-size:10px;line-height:1.25;overflow-wrap:anywhere}.card p,.meta span:first-child{display:none}.meta{padding-top:2px}.price{font-size:11px}.hit{top:4px;left:4px;font-size:8px;padding:2px 5px;border-radius:4px}.card .ph0{font-size:9px;padding:4px}.cat{font-size:16px;margin-bottom:10px}.chips button{padding:7px 12px;font-size:14px}}@media(max-width:760px){
+html{scroll-padding-top:calc(104px + env(safe-area-inset-top,0px))}
+header .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-top:8px;padding-bottom:6px}
+.logo{font-size:18px}
+nav{width:100%;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding:4px 0 6px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border-radius:12px}
+.card .in{padding:10px 10px 12px;gap:4px}
+.card h3{font-size:13px}
+.card p{font-size:12px;line-height:1.4}
+.meta{font-size:12px;padding-top:6px;gap:4px;flex-wrap:wrap}
+.price{font-size:15px}
+.hit{top:6px;left:6px;font-size:10px;padding:3px 7px}
+.wrap{padding:0 14px}
+.cat{font-size:17px}
+}
 </style></head><body>
 <header><div class="wrap"><a class="logo" href="#top">Phở <b>Vietnam</b></a><nav><a href="#menu">Меню</a><a href="#about">О Вьетнаме</a><a href="#pdf">Меню целиком</a><a href="#contacts">Контакты</a></nav></div></header>
 <div class="hero" id="top"><div class="wrap"><div><h1>Фо Вьетнам</h1><p>Вьетнамская кухня в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p><a class="btn" href="#menu">Смотреть меню</a></div>
