@@ -76,7 +76,7 @@ function card(i){const[n,d,w,p,im,h]=i;return`<article class="card">${h?'<span c
 function render(){let h='';if(cur==='hit'){h='<div class="grid">'+cats.flatMap(c=>c[1][1]).filter(i=>i[5]).map(card).join('')+'</div>'}
 else for(const[k,[t,l]]of cats){if(cur!=='all'&&cur!==k)continue;h+=`<h3 class="cat">${t}</h3><div class="grid">${l.map(card).join('')}</div>`}out.innerHTML=h;
 chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur))}
-chips.innerHTML=[['all','Всё меню'],['hit','Хиты'],...cats.map(([k,v])=>[k,({nat:"Национальные",noo:"Лапша и макароны"})[k]||v[0]])].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+chips.innerHTML=[['all','Всё меню'],['hit','Хиты'],...cats.map(([k,v])=>[k,({nat:"Национальные блюда",noo:"Жареная лапша"})[k]||v[0]])].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
 chips.onclick=e=>{if(e.target.dataset.k){cur=e.target.dataset.k;render()}};render();
 document.getElementById('dl').addEventListener('click',async e=>{const a=e.currentTarget;e.preventDefault();const save=h=>{const l=document.createElement('a');l.href=h;l.download='Menu_Pho_Vietnam.pdf';document.body.appendChild(l);l.click();l.remove()};
 try{const r=await fetch(a.getAttribute('href'));if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());save(u);setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(_){save(a.getAttribute('href'))}});
