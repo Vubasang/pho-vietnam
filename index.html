@@ -22,6 +22,8 @@
     • Счётчик посетителей          → блок «СЧЁТЧИК ПОСЕТИТЕЛЕЙ» внизу (ищите: СЧЁТЧИК)
     • Телефон, WhatsApp, оплата    → блок «КАК ЗАКАЗАТЬ» и «КОНТАКТЫ» (ищите: КАК ЗАКАЗАТЬ)
     • Реквизиты (ИНН, ОГРН)        → подвал страницы (ищите: ИНН)
+    • Сборщик заказа в WhatsApp    → блоки «СБОРЩИК ЗАКАЗА» (ищите: ORDER_WHATSAPP)
+    • Часы «открыто/закрыто»       → в конце файла (ищите: OPEN_HOUR)
   ============================================================
 -->
 
@@ -759,6 +761,279 @@
     }
 
 
+    /* ---------- СБОРЩИК ЗАКАЗА: КНОПКИ В КАРТОЧКАХ ---------- */
+    .qty {
+      margin-top: 8px;
+    }
+
+    /* Кнопка «Добавить» */
+    .qty .add {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--red);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--red);
+      font: 600 14px "Golos Text", sans-serif;
+      cursor: pointer;
+    }
+
+    .qty .add:hover {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Счётчик «− 1 +» */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--char);
+      color: #fff;
+    }
+
+    .stepper b {
+      min-width: 28px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--yel);
+      color: var(--char);
+      font: 700 20px/1 "Golos Text", sans-serif;
+      cursor: pointer;
+    }
+
+
+    /* ---------- СБОРЩИК ЗАКАЗА: НИЖНЯЯ ПАНЕЛЬ ---------- */
+    /* Закреплена внизу экрана. Внутри: полоса с корзиной и (на телефоне) кнопки связи */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      pointer-events: none;      /* пустые места панели не мешают нажимать на страницу */
+    }
+
+    .dock > * {
+      pointer-events: auto;
+    }
+
+    /* Полоса «3 блюда · 1 550 ₽ — Открыть заказ» (видна, только если что-то выбрано) */
+    .cartbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: calc(100% - 24px);
+      max-width: 560px;
+      margin: 0 auto 10px;
+      padding: 10px 10px 10px 18px;
+      background: var(--char);
+      color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+    }
+
+    .cartbar.show {
+      display: flex;
+    }
+
+    .cartbar .sum b {
+      display: block;
+      font-size: 15px;
+    }
+
+    .cartbar .sum span {
+      color: var(--yel);
+      font: 700 16px Unbounded, sans-serif;
+    }
+
+    .cartbar .btn {
+      padding: 11px 18px;
+    }
+
+    /* Кнопки «Позвонить» и «WhatsApp» (только на телефоне) */
+    .callbar {
+      display: none;
+    }
+
+    /* Место внизу страницы, чтобы панель не закрывала подвал */
+    body.has-cart {
+      padding-bottom: 84px;
+    }
+
+
+    /* ---------- СБОРЩИК ЗАКАЗА: ОКНО ЗАКАЗА ---------- */
+    dialog.order-dlg {
+      width: calc(100% - 24px);
+      max-width: 520px;
+      max-height: 88vh;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: var(--card);
+      color: var(--ink);
+    }
+
+    dialog.order-dlg::backdrop {
+      background: rgba(0, 0, 0, .55);
+    }
+
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 8px;
+    }
+
+    .dlg-head h3 {
+      font-size: 18px;
+    }
+
+    .dlg-close {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--plate);
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .dlg-body {
+      padding: 0 20px 20px;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .order-row .name {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .order-row .each {
+      color: var(--mute);
+      font-size: 13px;
+    }
+
+    .order-row .stepper {
+      flex: none;
+      min-width: 112px;
+    }
+
+    .order-row .line-sum {
+      flex: none;
+      min-width: 64px;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .field {
+      display: block;
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    .field textarea {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+
+    .dlg-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    .dlg-total b {
+      font: 700 22px Unbounded, sans-serif;
+      color: var(--red);
+    }
+
+    .dlg-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--mute);
+    }
+
+    .dlg-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .link-btn {
+      border: 0;
+      background: none;
+      color: var(--mute);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+
+    /* ---------- ОТМЕТКА «СЕЙЧАС ОТКРЫТО / ЗАКРЫТО» ---------- */
+    .open-now {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .open-now:empty {
+      display: none;
+    }
+
+    .open-now::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: #999;
+    }
+
+    .open-now.is-open::before {
+      background: #2ecc71;
+    }
+
+    .open-now.is-closed::before {
+      background: #e5533d;
+    }
+
+
     /* ---------- ПОДВАЛ ---------- */
     footer {
       background: #100f0e;
@@ -903,6 +1178,42 @@
       .pages {
         grid-template-columns: 1fr;
       }
+
+      /* Нижняя панель: кнопки «Позвонить» и «WhatsApp» всегда под рукой */
+      .callbar {
+        display: flex;
+        gap: 8px;
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: var(--char);
+      }
+
+      .callbar .btn {
+        flex: 1;
+        padding: 12px 8px;
+        text-align: center;
+      }
+
+      body {
+        padding-bottom: 70px;
+      }
+
+      body.has-cart {
+        padding-bottom: 140px;
+      }
+
+      .qty .add {
+        padding: 7px 8px;
+        font-size: 13px;
+      }
+
+      .stepper button {
+        width: 32px;
+        height: 32px;
+      }
+
+      .order-row {
+        flex-wrap: wrap;
+      }
     }
   </style>
 </head>
@@ -996,6 +1307,7 @@
           <h3>Телефон и WhatsApp</h3>
           <p class="phone"><a href="tel:+79142258441">+7 (914) 225-84-41</a></p>
           <p class="pay"><b>Оплата:</b> наличные, банковская карта</p>
+          <p class="open-now js-open"></p>
         </div>
         <div class="btns">
           <a class="btn" href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">Позвонить</a>
@@ -1093,6 +1405,7 @@
 
           <h3>Часы работы</h3>
           <p>Ежедневно с 10:00 до 21:00</p>
+          <p class="open-now js-open"></p>
 
           <h3>Телефон</h3>
           <p><a href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">+7 (914) 225-84-41</a></p>
@@ -1143,6 +1456,51 @@
 
 
   <!-- ============================================================
+       НИЖНЯЯ ПАНЕЛЬ И ОКНО ЗАКАЗА
+       Панель закреплена внизу экрана: полоса корзины (появляется,
+       когда выбрано хотя бы одно блюдо) и кнопки связи (на телефоне).
+       ============================================================ -->
+  <div class="dock">
+    <div class="cartbar" id="cartbar">
+      <div class="sum">
+        <b id="cartCount"></b>
+        <span id="cartSum"></span>
+      </div>
+      <button class="btn" type="button" id="cartOpen">Открыть заказ</button>
+    </div>
+
+    <div class="callbar">
+      <a class="btn" href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">Позвонить</a>
+      <a class="btn wa" href="https://wa.me/79142258441" target="_blank" rel="noopener" data-track="click-whatsapp" data-track-title="Написать в WhatsApp">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Окно «Ваш заказ» -->
+  <dialog class="order-dlg" id="orderDlg" aria-labelledby="orderTitle">
+    <div class="dlg-head">
+      <h3 id="orderTitle">Ваш заказ</h3>
+      <button class="dlg-close" type="button" id="dlgClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="dlg-body">
+      <div id="orderList"></div>
+
+      <label class="field">Комментарий к заказу (необязательно)
+        <textarea id="orderNote" rows="2" maxlength="300" placeholder="Например: без острого, заберу в 14:30"></textarea>
+      </label>
+
+      <div class="dlg-total"><span>Итого</span><b id="orderTotal"></b></div>
+
+      <p class="dlg-note">Доставки нет: заказ нужно забрать в кафе (ТРК «Ураса Молл», 3 этаж), оплата наличными или картой. Кнопка откроет WhatsApp с готовым сообщением: проверьте его и отправьте.</p>
+
+      <div class="dlg-actions">
+        <a class="btn wa" id="orderSend" href="#" target="_blank" rel="noopener" data-track="order-send" data-track-title="Заказ в WhatsApp">Отправить в WhatsApp</a>
+        <button class="link-btn" type="button" id="orderClear">Очистить заказ</button>
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- ============================================================
        ДАННЫЕ МЕНЮ — ЗДЕСЬ МЕНЯЮТ БЛЮДА, ЦЕНЫ И ОПИСАНИЯ
        ============================================================
        Меню состоит из категорий. У каждой категории есть:
@@ -1155,13 +1513,14 @@
          name        — название
          description — состав
          weight      — вес или объём (можно оставить '' если не нужно)
-         price       — цена в рублях (только число, без «₽»)
+         price       — цена в рублях (только число, без «₽»; по ней считается заказ)
          photo       — путь к фото в папке img/ (или null, если фото нет)
          hit         — true, если нужна метка «ХИТ», иначе false
 
        Как ДОБАВИТЬ блюдо: скопируйте любой блок { ... }, вставьте после
        него (не забудьте запятую в конце) и поменяйте значения.
        Как УДАЛИТЬ блюдо: удалите весь блок от { до }, включая запятую.
+       Название блюда должно быть уникальным: по нему считается заказ.
        Кавычки в тексте не ставьте — они сломают данные.
        ============================================================ -->
   <script>
@@ -1608,6 +1967,157 @@
 
 
   <!-- ============================================================
+       СБОРЩИК ЗАКАЗА В WHATSAPP
+       Хранит выбранные блюда, считает сумму и собирает сообщение.
+       Выбор сохраняется в браузере гостя (если закрыть и открыть сайт).
+       Оплаты через сайт нет: заказ отправляется в WhatsApp как текст.
+       ============================================================ -->
+  <script>
+    const ORDER_WHATSAPP = '79142258441';   // номер WhatsApp: только цифры, без + и пробелов
+
+    // Все блюда в одном списке: название → данные блюда
+    const ITEMS = new Map();
+    MENU.forEach(category => category.items.forEach(item => ITEMS.set(item.name, item)));
+
+    // Корзина: { 'Суп Фо Бо': 2, ... }
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pho-cart') || '{}');
+        const clean = {};
+        for (const [name, qty] of Object.entries(saved)) {
+          if (ITEMS.has(name) && qty > 0) clean[name] = Math.min(qty, 99);
+        }
+        return clean;
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      try { localStorage.setItem('pho-cart', JSON.stringify(cart)); } catch (error) {}
+    }
+
+    const cartCount = () => Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+    const cartTotal = () => Object.entries(cart).reduce((sum, [name, qty]) => sum + ITEMS.get(name).price * qty, 0);
+    const money = number => number.toLocaleString('ru-RU') + ' ₽';
+
+    // «1 блюдо», «2 блюда», «5 блюд»
+    function dishWord(n) {
+      const last = n % 10, lastTwo = n % 100;
+      if (lastTwo >= 11 && lastTwo <= 14) return 'блюд';
+      if (last === 1) return 'блюдо';
+      if (last >= 2 && last <= 4) return 'блюда';
+      return 'блюд';
+    }
+
+    function plainEscape(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    }
+
+    // Кнопка «Добавить» или счётчик «− 1 +» для блюда
+    function qtyControlHtml(name) {
+      const qty = cart[name] || 0;
+      const encoded = encodeURIComponent(name);
+      if (!qty) {
+        return `<button class="add" type="button" data-cart="plus" data-name="${encoded}">Добавить</button>`;
+      }
+      return `<div class="stepper">
+        <button type="button" data-cart="minus" data-name="${encoded}" aria-label="Убрать одну порцию">−</button>
+        <b>${qty}</b>
+        <button type="button" data-cart="plus" data-name="${encoded}" aria-label="Добавить одну порцию">+</button>
+      </div>`;
+    }
+
+    // Меняет количество блюда (delta = +1 или −1) и обновляет экран
+    function changeQty(name, delta) {
+      const qty = Math.max(0, Math.min(99, (cart[name] || 0) + delta));
+      if (qty) cart[name] = qty; else delete cart[name];
+      saveCart();
+
+      // обновляем кнопки этого блюда во всех карточках
+      document.querySelectorAll('.qty').forEach(box => {
+        if (decodeURIComponent(box.dataset.name) === name) box.innerHTML = qtyControlHtml(name);
+      });
+      updateCartUi();
+    }
+
+    // Текст сообщения для WhatsApp
+    function buildMessage() {
+      const lines = ['Здравствуйте! Хочу заказать с собой:'];
+      for (const [name, qty] of Object.entries(cart)) {
+        lines.push(`• ${name} × ${qty} — ${money(ITEMS.get(name).price * qty)}`);
+      }
+      lines.push(`Итого: ${money(cartTotal())}`);
+      const note = document.getElementById('orderNote').value.trim();
+      if (note) lines.push(`Комментарий: ${note}`);
+      return lines.join('\n');
+    }
+
+    const orderDialog = document.getElementById('orderDlg');
+
+    // Список блюд и итог в окне заказа
+    function renderOrderWindow() {
+      const rows = Object.entries(cart).map(([name, qty]) => {
+        const item = ITEMS.get(name);
+        return `<div class="order-row">
+          <div>
+            <div class="name">${plainEscape(name)}</div>
+            <div class="each">${money(item.price)}</div>
+          </div>
+          <div class="qty" data-name="${encodeURIComponent(name)}">${qtyControlHtml(name)}</div>
+          <div class="line-sum">${money(item.price * qty)}</div>
+        </div>`;
+      });
+      document.getElementById('orderList').innerHTML = rows.join('');
+      document.getElementById('orderTotal').textContent = money(cartTotal());
+      document.getElementById('orderSend').href =
+        `https://wa.me/${ORDER_WHATSAPP}?text=${encodeURIComponent(buildMessage())}`;
+    }
+
+    // Обновляет нижнюю полосу и (если открыто) окно заказа
+    function updateCartUi() {
+      const count = cartCount();
+      document.getElementById('cartbar').classList.toggle('show', count > 0);
+      document.body.classList.toggle('has-cart', count > 0);
+      document.getElementById('cartCount').textContent = `${count} ${dishWord(count)}`;
+      document.getElementById('cartSum').textContent = money(cartTotal());
+
+      if (orderDialog.open) {
+        if (count === 0) orderDialog.close(); else renderOrderWindow();
+      }
+    }
+
+    // Нажатия на «Добавить», «+» и «−» (везде на странице)
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-cart]');
+      if (!button) return;
+      changeQty(decodeURIComponent(button.dataset.name), button.dataset.cart === 'plus' ? 1 : -1);
+    });
+
+    document.getElementById('cartOpen').onclick = () => {
+      renderOrderWindow();
+      orderDialog.showModal();
+    };
+    document.getElementById('dlgClose').onclick = () => orderDialog.close();
+    // клик по тёмному фону закрывает окно
+    orderDialog.addEventListener('click', event => { if (event.target === orderDialog) orderDialog.close(); });
+    document.getElementById('orderNote').addEventListener('input', renderOrderWindow);
+    document.getElementById('orderClear').onclick = () => {
+      cart = {};
+      saveCart();
+      document.querySelectorAll('.qty').forEach(box => {
+        if (!box.closest('.order-row')) box.innerHTML = qtyControlHtml(decodeURIComponent(box.dataset.name));
+      });
+      updateCartUi();
+    };
+
+    updateCartUi();
+  </script>
+
+
+  <!-- ============================================================
        КОД МЕНЮ — рисует кнопки-фильтры и карточки из данных выше.
        Обычно его менять не нужно.
        ============================================================ -->
@@ -1640,6 +2150,7 @@
               <span>${item.weight}</span>
               <span class="price">${item.price} ₽</span>
             </div>
+            <div class="qty" data-name="${encodeURIComponent(item.name)}">${qtyControlHtml(item.name)}</div>
           </div>
         </article>`;
     }
@@ -1773,6 +2284,46 @@
       if (!target) return;
       ym(YANDEX_METRIKA_ID, 'reachGoal', target.dataset.track);
     });
+  </script>
+
+  <!-- ============================================================
+       ОТМЕТКА «СЕЙЧАС ОТКРЫТО / ЗАКРЫТО»
+       Считается по времени Якутска (UTC+9). Часы работы меняются
+       двумя числами ниже (в 24-часовом формате). Праздничные дни
+       и выходные скрипт не учитывает.
+       ============================================================ -->
+  <script>
+    const OPEN_HOUR  = 10;   // кафе открывается в 10:00
+    const CLOSE_HOUR = 21;   // кафе закрывается в 21:00
+
+    function updateOpenStatus() {
+      let hour, minute;
+      try {
+        const parts = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Asia/Yakutsk', hour: 'numeric', minute: 'numeric', hour12: false,
+        }).formatToParts(new Date());
+        hour = Number(parts.find(part => part.type === 'hour').value) % 24;
+        minute = Number(parts.find(part => part.type === 'minute').value);
+      } catch (error) {
+        return;   // браузер не умеет определять время — отметку не показываем
+      }
+
+      const now = hour * 60 + minute;
+      const isOpen = now >= OPEN_HOUR * 60 && now < CLOSE_HOUR * 60;
+      const open = `${OPEN_HOUR}:00`, close = `${CLOSE_HOUR}:00`;
+      const text = isOpen
+        ? `Сейчас открыто · до ${close}`
+        : (now < OPEN_HOUR * 60 ? `Сейчас закрыто · откроемся сегодня в ${open}` : `Сейчас закрыто · откроемся завтра в ${open}`);
+
+      document.querySelectorAll('.js-open').forEach(element => {
+        element.textContent = text;
+        element.classList.toggle('is-open', isOpen);
+        element.classList.toggle('is-closed', !isOpen);
+      });
+    }
+
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60000);   // обновляем раз в минуту
   </script>
 
 </body>
