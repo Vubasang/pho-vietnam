@@ -20,14 +20,75 @@
     • Цвета сайта                  → в CSS, в самом начале (ищите: ЦВЕТА)
     • Фотографии блюд              → папка img/, имя файла указано в данных меню
     • Счётчик посетителей          → блок «СЧЁТЧИК ПОСЕТИТЕЛЕЙ» внизу (ищите: СЧЁТЧИК)
+    • Телефон, WhatsApp, оплата    → блок «КАК ЗАКАЗАТЬ» и «КОНТАКТЫ» (ищите: КАК ЗАКАЗАТЬ)
+    • Реквизиты (ИНН, ОГРН)        → подвал страницы (ищите: ИНН)
   ============================================================
 -->
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Фо Вьетнам — кафе вьетнамской кухни в Якутске: супы фо и бун, жареная лапша, рис, нэмы. Меню, цены, адрес.">
-  <title>Фо Вьетнам — вьетнамская кухня в Якутске</title>
+  <meta name="description" content="Фо Вьетнам — кафе вьетнамской кухни в Якутске, ТРК «Ураса Молл». Супы фо и бун, жареная лапша, рис, нэмы. Меню с ценами, заказ с собой по телефону и в WhatsApp.">
+  <title>Фо Вьетнам — вьетнамская кухня в Якутске: меню, цены, адрес</title>
+  <link rel="canonical" href="https://vubasang.github.io/pho-vietnam/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Фо Вьетнам">
+  <meta property="og:title" content="Фо Вьетнам — вьетнамская кухня в Якутске">
+  <meta property="og:description" content="Супы фо и бун, жареная лапша, рис, нэмы. Меню с ценами и заказ с собой. ТРК «Ураса Молл», 3 этаж.">
+  <meta property="og:url" content="https://vubasang.github.io/pho-vietnam/">
+  <meta property="og:image" content="https://vubasang.github.io/pho-vietnam/og-image.jpg">
+
+  <!-- Данные о кафе для поисковых систем (адрес, часы, телефон, меню).
+       Если измените адрес, телефон или часы работы на странице — поменяйте и здесь. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Фо Вьетнам",
+  "legalName": "ООО «Вьетхан»",
+  "taxID": "1400046121",
+  "description": "Кафе вьетнамской кухни в Якутске: супы фо и бун, жареная лапша, жареный рис, нэмы, смузи и вьетнамский кофе.",
+  "url": "https://vubasang.github.io/pho-vietnam/",
+  "image": "https://vubasang.github.io/pho-vietnam/og-image.jpg",
+  "telephone": "+7 914 225-84-41",
+  "servesCuisine": "Вьетнамская",
+  "hasMenu": "https://vubasang.github.io/pho-vietnam/Menu_Pho_Vietnam.pdf",
+  "paymentAccepted": "Наличные, банковская карта",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "улица Автострада 50 лет Октября, 6, ТРК «Ураса Молл», 3 этаж",
+    "addressLocality": "Якутск",
+    "addressCountry": "RU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 62.067547,
+    "longitude": 129.742478
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "sameAs": [
+    "https://2gis.ru/yakutsk/firm/70000001080011497"
+  ]
+}
+  </script>
 
   <!-- Значок во вкладке браузера -->
   <link rel="icon" type="image/png" href="favicon.png">
@@ -587,6 +648,114 @@
     }
 
 
+    /* ---------- КАК ЗАКАЗАТЬ ---------- */
+    /* Три шага */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .step .num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font: 700 15px Unbounded, sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--mute);
+    }
+
+    /* Блок с телефоном и кнопками */
+    .order-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 22px 24px;
+      background: var(--char);
+      color: #fff;
+      border-radius: 14px;
+    }
+
+    .order-box h3 {
+      font-size: 15px;
+      color: var(--yel);
+      margin-bottom: 6px;
+    }
+
+    .order-box p {
+      margin: 0;
+    }
+
+    .order-box .phone {
+      font: 700 24px Unbounded, sans-serif;
+    }
+
+    .order-box .phone a {
+      text-decoration: none;
+    }
+
+    .order-box .pay {
+      margin-top: 6px;
+      color: #cfc5b8;
+    }
+
+    .order-box .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Зелёная кнопка WhatsApp */
+    .btn.wa {
+      background: #1a8f4a;
+    }
+
+    .btn.wa:hover {
+      background: #22a757;
+    }
+
+    /* Две кнопки на главном экране */
+    .hero .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn.alt {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .hero .btn.alt:hover {
+      background: #fff;
+      color: var(--char);
+    }
+
+
     /* ---------- ПОДВАЛ ---------- */
     footer {
       background: #100f0e;
@@ -594,6 +763,14 @@
       text-align: center;
       padding: 24px 20px;
       font-size: 14px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer .legal {
+      margin-top: 6px;
     }
 
 
@@ -736,6 +913,7 @@
       <a class="logo" href="#top">Phở <b>Vietnam</b></a>
       <nav>
         <a href="#menu">Меню</a>
+        <a href="#order">Как заказать</a>
         <a href="#about">О Вьетнаме</a>
         <a href="#pdf">Меню целиком</a>
         <a href="#contacts">Контакты</a>
@@ -751,8 +929,11 @@
       <!-- Текст слева -->
       <div>
         <h1>Фо Вьетнам</h1>
-        <p>Вьетнамская кухня в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p>
-        <a class="btn" href="#menu">Смотреть меню</a>
+        <p>Кафе вьетнамской кухни в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p>
+        <div class="actions">
+          <a class="btn" href="#menu">Смотреть меню</a>
+          <a class="btn alt" href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">Позвонить</a>
+        </div>
       </div>
 
       <!-- Два блюда справа -->
@@ -778,6 +959,46 @@
       <p class="lead">Цены указаны в рублях. Выберите раздел или посмотрите хиты кафе.</p>
       <div class="chips" id="chips"></div>   <!-- сюда попадают кнопки-фильтры -->
       <div id="out"></div>                   <!-- сюда попадают карточки блюд -->
+    </div>
+  </section>
+
+
+  <!-- ==================== КАК ЗАКАЗАТЬ ====================
+       Здесь меняют телефон, WhatsApp и способы оплаты. -->
+  <section id="order">
+    <div class="wrap">
+      <h2>Как заказать</h2>
+      <p class="lead">Доставки у нас нет: блюда можно заказать с собой по телефону или в WhatsApp и забрать в кафе.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Выберите блюда</h3>
+          <p>Посмотрите меню на сайте и решите, что хотите попробовать.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Позвоните или напишите</h3>
+          <p>Сообщите заказ по телефону или в WhatsApp. Там же можно задать вопросы о составе блюд.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Заберите в кафе</h3>
+          <p>ТРК «Ураса Молл», 3 этаж, улица Автострада 50 лет Октября, 6.</p>
+        </div>
+      </div>
+
+      <div class="order-box">
+        <div>
+          <h3>Телефон и WhatsApp</h3>
+          <p class="phone"><a href="tel:+79142258441">+7 (914) 225-84-41</a></p>
+          <p class="pay"><b>Оплата:</b> наличные, банковская карта</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">Позвонить</a>
+          <a class="btn wa" href="https://wa.me/79142258441" target="_blank" rel="noopener" data-track="click-whatsapp" data-track-title="Написать в WhatsApp">Написать в WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -870,9 +1091,16 @@
           <h3>Часы работы</h3>
           <p>Ежедневно с 10:00 до 21:00</p>
 
+          <h3>Телефон</h3>
+          <p><a href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">+7 (914) 225-84-41</a></p>
+
+          <h3>Оплата</h3>
+          <p>Наличные, банковская карта</p>
+
           <div class="btns">
             <a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener" data-track="click-route" data-track-title="Построить маршрут">Построить маршрут</a>
             <a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" data-track="click-2gis" data-track-title="Открыть в 2ГИС">Открыть в 2ГИС</a>
+            <a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497/tab/reviews" target="_blank" rel="noopener" data-track="click-reviews" data-track-title="Отзывы в 2ГИС">Отзывы в 2ГИС</a>
           </div>
         </div>
 
@@ -905,7 +1133,10 @@
 
 
   <!-- ==================== ПОДВАЛ ==================== -->
-  <footer>© Фо Вьетнам, Якутск. Вьетнамская кухня.</footer>
+  <footer>
+    <p>© Фо Вьетнам, Якутск. Вьетнамская кухня.</p>
+    <p class="legal">ООО «Вьетхан» · ИНН 1400046121 · ОГРН 1251400003381</p>
+  </footer>
 
 
   <!-- ============================================================
@@ -1511,7 +1742,7 @@
            и создайте в Метрике цель с идентификатором «имя».
        ============================================================ -->
   <script>
-    const YANDEX_METRIKA_ID = 114894956;
+    const YANDEX_METRIKA_ID = 114865656;
 
     // Подключение счётчика Яндекс Метрики (стандартный код)
     (function (m, e, t, r, i, k, a) {
