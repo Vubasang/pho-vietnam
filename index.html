@@ -19,6 +19,7 @@
     • Адрес и часы работы          → блок «Контакты» (ищите: КОНТАКТЫ)
     • Цвета сайта                  → в CSS, в самом начале (ищите: ЦВЕТА)
     • Фотографии блюд              → папка img/, имя файла указано в данных меню
+    • Счётчик посетителей          → блок «СЧЁТЧИК ПОСЕТИТЕЛЕЙ» внизу (ищите: СЧЁТЧИК)
   ============================================================
 -->
 
@@ -841,7 +842,7 @@
       <p class="lead">Страницы печатного меню кафе. Скачайте меню в PDF или посмотрите страницы ниже.</p>
 
       <p>
-        <a class="btn" id="dl" href="Menu_Pho_Vietnam.pdf" download="Menu_Pho_Vietnam.pdf">Скачать меню (PDF)</a>
+        <a class="btn" id="dl" href="Menu_Pho_Vietnam.pdf" download="Menu_Pho_Vietnam.pdf" data-track="click-pdf" data-track-title="Скачать меню (PDF)">Скачать меню (PDF)</a>
       </p>
 
       <div class="pages">
@@ -870,13 +871,13 @@
           <p>Ежедневно с 10:00 до 21:00</p>
 
           <div class="btns">
-            <a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener">Построить маршрут</a>
-            <a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+            <a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener" data-track="click-route" data-track-title="Построить маршрут">Построить маршрут</a>
+            <a class="btn alt" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" data-track="click-2gis" data-track-title="Открыть в 2ГИС">Открыть в 2ГИС</a>
           </div>
         </div>
 
         <!-- Схематичная карта-ссылка (рисунок SVG) -->
-        <a class="map" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" aria-label="Открыть кафе «Фо Вьетнам» на карте 2ГИС">
+        <a class="map" href="https://2gis.ru/yakutsk/firm/70000001080011497" target="_blank" rel="noopener" data-track="click-map" data-track-title="Нажатие на карту" aria-label="Открыть кафе «Фо Вьетнам» на карте 2ГИС">
           <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect class="bg" width="400" height="300"/>
 
@@ -1486,6 +1487,57 @@
         // Запасной вариант: обычное скачивание по ссылке
         save(link.getAttribute('href'));
       }
+    });
+  </script>
+
+
+  <!-- ============================================================
+       СЧЁТЧИК ПОСЕТИТЕЛЕЙ (Яндекс Метрика) — СЧЁТЧИК
+       ============================================================
+       Номер вашего счётчика записан в строке YANDEX_METRIKA_ID ниже.
+       Статистика смотрится на https://metrika.yandex.ru
+
+       Что считается:
+         • посещения страницы (автоматически);
+         • нажатия на кнопки — они помечены атрибутом data-track:
+             click-route — «Построить маршрут»
+             click-2gis  — «Открыть в 2ГИС»
+             click-map   — нажатие на карту
+             click-pdf   — «Скачать меню (PDF)»
+           Чтобы эти нажатия появились в отчётах, в Метрике нужно один раз
+           создать цели типа «JavaScript-событие» с такими же идентификаторами.
+         • Чтобы считать нажатия на другой кнопке, добавьте ей два
+           атрибута: data-track="имя" и data-track-title="Название",
+           и создайте в Метрике цель с идентификатором «имя».
+       ============================================================ -->
+  <script>
+    const YANDEX_METRIKA_ID = 114894956;
+
+    // Подключение счётчика Яндекс Метрики (стандартный код)
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) { return; }
+      }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+    ym(YANDEX_METRIKA_ID, 'init', {
+      clickmap: true,            // карта кликов
+      trackLinks: true,          // переходы по внешним ссылкам и скачивания файлов
+      accurateTrackBounce: true, // точный подсчёт отказов
+    });
+
+    // Считаем нажатия на элементы с атрибутом data-track
+    document.addEventListener('click', event => {
+      const target = event.target.closest('[data-track]');
+      if (!target) return;
+      ym(YANDEX_METRIKA_ID, 'reachGoal', target.dataset.track);
     });
   </script>
 
