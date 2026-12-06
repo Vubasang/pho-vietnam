@@ -278,6 +278,9 @@
     }
 
 
+    /* Логотип в шапке: на светлой плашке, чтобы чёрные детали
+       мотоцикла были видны на тёмной шапке */
+
     /* ---------- КНОПКИ ---------- */
     .btn {
       display: inline-block;
@@ -1172,6 +1175,25 @@
     }
 
 
+    /* Не переносить номер и название банка на другую строку */
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Реквизиты предоплаты в окне заказа */
+    .pay-req {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--red);
+      border-radius: 10px;
+    }
+
+    .pay-req p {
+      margin: 4px 0 6px;
+      font-size: 15px;
+    }
+
+
     /* ---------- ОТМЕТКА «СЕЙЧАС ОТКРЫТО / ЗАКРЫТО» ---------- */
     .open-now {
       margin: 6px 0 0;
@@ -1250,10 +1272,6 @@
         gap: 2px;
         padding-top: 8px;
         padding-bottom: 6px;
-      }
-
-      .logo {
-        font-size: 18px;
       }
 
       nav {
@@ -1493,7 +1511,7 @@
         <div class="step">
           <span class="num">3</span>
           <h3>Внесите предоплату 50%</h3>
-          <p>Она подтверждает заказ. Как её внести, уточните при оформлении заказа.</p>
+          <p>Она подтверждает заказ. Переведите её по СБП на номер +7 (914) 225-84-41 (Т-Банк).</p>
         </div>
         <div class="step">
           <span class="num">4</span>
@@ -1506,7 +1524,7 @@
         <div>
           <h3>Телефон и WhatsApp</h3>
           <p class="phone"><a href="tel:+79142258441">+7 (914) 225-84-41</a></p>
-          <p class="pay"><b>Оплата:</b> предоплата 50% при заказе, остальное при получении (наличные или карта)</p>
+          <p class="pay"><b>Оплата:</b> предоплата 50% по СБП на этот номер (Т-Банк), остальное при получении (наличные или карта)</p>
           <p class="open-now js-open"></p>
         </div>
         <div class="btns">
@@ -1611,7 +1629,7 @@
           <p><a href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">+7 (914) 225-84-41</a></p>
 
           <h3>Оплата</h3>
-          <p>Предоплата 50% при заказе, остальное при получении: наличные или банковская карта</p>
+          <p>Предоплата 50% по СБП на номер +7 (914) 225-84-41 (Т-Банк), остальное при получении: наличные или банковская карта</p>
 
           <div class="btns">
             <a class="btn" href="https://2gis.ru/yakutsk/directions/points/%7C129.742478%2C62.067547%3B70000001080011497" target="_blank" rel="noopener" data-track="click-route" data-track-title="Построить маршрут">Построить маршрут</a>
@@ -1712,10 +1730,17 @@
         <div><span>При получении в кафе</span><b id="orderRest"></b></div>
       </div>
 
+      <!-- Реквизиты предоплаты (СБП по номеру телефона, Т-Банк) -->
+      <div class="pay-req">
+        <b>Как внести предоплату</b>
+        <p>Переведите <span id="orderPrepayText"></span> по СБП на номер <b class="nowrap">+7 (914) 225-84-41</b>, банк получателя: <span class="nowrap">Т-Банк</span>.</p>
+        <button class="link-btn" type="button" id="copyPhone">Скопировать номер</button>
+      </div>
+
       <!-- Появляется, когда кафе сейчас закрыто -->
       <p class="closed-note" id="closedNote" hidden></p>
 
-      <p class="dlg-note">Для подтверждения заказа нужна предоплата 50%, остальное оплачивается при получении (наличными или картой). Как внести предоплату, уточните при оформлении заказа в WhatsApp. Доставки нет: заказ нужно забрать в кафе (ТРК «Ураса Молл», 3 этаж). Кнопка откроет WhatsApp с готовым сообщением: проверьте его и отправьте.</p>
+      <p class="dlg-note">Для подтверждения заказа нужна предоплата 50%, остальное оплачивается при получении (наличными или картой). Доставки нет: заказ нужно забрать в кафе (ТРК «Ураса Молл», 3 этаж). Кнопка откроет WhatsApp с готовым сообщением: проверьте его и отправьте.</p>
 
       <div class="dlg-actions">
         <a class="btn wa" id="orderSend" href="#" target="_blank" rel="noopener" data-track="order-send" data-track-title="Заказ в WhatsApp">Отправить в WhatsApp<small id="orderSendHint"></small></a>
@@ -2302,7 +2327,7 @@
        Хранит выбранные блюда, считает сумму и собирает сообщение.
        Выбор сохраняется в браузере гостя (если закрыть и открыть сайт).
        Оплаты через сайт нет: заказ отправляется в WhatsApp как текст,
-       а предоплату 50% гость вносит по договорённости в переписке.
+       а предоплату 50% гость переводит по СБП на номер +7 (914) 225-84-41 (Т-Банк).
        ============================================================ -->
   <script>
     const ORDER_WHATSAPP = '79142258441';   // номер WhatsApp: только цифры, без + и пробелов
@@ -2487,6 +2512,7 @@
       document.getElementById('orderTotal').textContent = money(cartTotal());
       document.getElementById('orderPrepay').textContent = money(prepayAmount());
       document.getElementById('orderRest').textContent = money(restAmount());
+      document.getElementById('orderPrepayText').textContent = money(prepayAmount());
       updateOrderForm();
     }
 
@@ -2515,6 +2541,19 @@
       renderOrderWindow();
       orderDialog.showModal();
     };
+    // Кнопка «Скопировать номер» для предоплаты по СБП
+    document.getElementById('copyPhone').onclick = async event => {
+      const button = event.currentTarget;
+      const number = '+79142258441';   // номер для предоплаты по СБП (Т-Банк)
+      try {
+        await navigator.clipboard.writeText(number);
+        button.textContent = 'Номер скопирован';
+      } catch (error) {
+        button.textContent = 'Номер: ' + number;   // если копирование недоступно — показываем номер
+      }
+      setTimeout(() => { button.textContent = 'Скопировать номер'; }, 2500);
+    };
+
     document.getElementById('dlgClose').onclick = () => orderDialog.close();
     // клик по тёмному фону закрывает окно
     orderDialog.addEventListener('click', event => { if (event.target === orderDialog) orderDialog.close(); });
