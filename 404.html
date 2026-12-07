@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<!--
+  ============================================================
+  СТРАНИЦА 404 — «СТРАНИЦА НЕ НАЙДЕНА»
+  ============================================================
+  GitHub Pages показывает этот файл, если гость открыл
+  несуществующий адрес на сайте.
+
+  ВАЖНО: ссылки ниже записаны полностью (с https://), потому что
+  эта страница может открываться по любому неверному адресу.
+  Если сайт переедет на свой домен (например, pho-vietnam.ru),
+  замените везде адрес https://vubasang.github.io/pho-vietnam/
+  на новый.
+  ============================================================
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Страница не найдена — Фо Вьетнам</title>
+  <link rel="icon" type="image/png" href="https://vubasang.github.io/pho-vietnam/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --char: #1d1b19;   /* тёмный фон */
+      --red:  #d8381a;   /* фирменный красный */
+      --yel:  #ffcf33;   /* фирменный жёлтый */
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      background: var(--char);
+      color: #fff;
+      font: 400 17px/1.55 "Golos Text", system-ui, sans-serif;
+      text-align: center;
+    }
+
+    .logo {
+      margin-bottom: 28px;
+      color: var(--red);
+      font: 700 22px Unbounded, "Arial Black", sans-serif;
+      text-decoration: none;
+    }
+
+    .logo b {
+      color: #fff;
+    }
+
+    .code {
+      margin: 0;
+      color: var(--yel);
+      font: 700 clamp(72px, 22vw, 150px)/1 Unbounded, "Arial Black", sans-serif;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font: 700 clamp(22px, 5vw, 30px)/1.2 Unbounded, "Arial Black", sans-serif;
+    }
+
+    p {
+      max-width: 30em;
+      margin: 0 0 28px;
+      color: #e6ddd1;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #ef4a2b;
+    }
+
+    .btn.alt {
+      background: transparent;
+      border: 2px solid #fff;
+      padding: 12px 24px;
+    }
+
+    .btn.alt:hover {
+      background: #fff;
+      color: var(--char);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--yel);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <a class="logo" href="https://vubasang.github.io/pho-vietnam/">Phở <b>Vietnam</b></a>
+
+  <p class="code">404</p>
+  <h1>Такой страницы нет</h1>
+  <p>Возможно, ссылка устарела или в ней опечатка. Вернитесь к меню: там можно выбрать блюда и оформить заказ.</p>
+
+  <div class="buttons">
+    <a class="btn" href="https://vubasang.github.io/pho-vietnam/#menu">Вернуться к меню</a>
+    <a class="btn alt" href="https://vubasang.github.io/pho-vietnam/">На главную</a>
+  </div>
+</body>
+</html>
