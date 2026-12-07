@@ -817,7 +817,7 @@
 
 
     /* ---------- СБОРЩИК ЗАКАЗА: НИЖНЯЯ ПАНЕЛЬ ---------- */
-    /* Закреплена внизу экрана. Внутри: полоса с корзиной и (на телефоне) кнопки связи */
+    /* Закреплена внизу экрана. Внутри: полоса с корзиной (видна, только если выбрано блюдо) */
     .dock {
       position: fixed;
       left: 0;
@@ -863,11 +863,6 @@
 
     .cartbar .btn {
       padding: 11px 18px;
-    }
-
-    /* Кнопки «Позвонить» и «WhatsApp» (только на телефоне) */
-    .callbar {
-      display: none;
     }
 
     /* Место внизу страницы, чтобы панель не закрывала подвал */
@@ -1365,28 +1360,6 @@
         grid-template-columns: 1fr;
       }
 
-      /* Нижняя панель: кнопки «Позвонить» и «WhatsApp» всегда под рукой */
-      .callbar {
-        display: flex;
-        gap: 8px;
-        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-        background: var(--char);
-      }
-
-      .callbar .btn {
-        flex: 1;
-        padding: 12px 8px;
-        text-align: center;
-      }
-
-      body {
-        padding-bottom: 70px;
-      }
-
-      body.has-cart {
-        padding-bottom: 140px;
-      }
-
       .qty .add {
         padding: 7px 8px;
         font-size: 13px;
@@ -1676,7 +1649,7 @@
   <!-- ============================================================
        НИЖНЯЯ ПАНЕЛЬ И ОКНО ЗАКАЗА
        Панель закреплена внизу экрана: полоса корзины (появляется,
-       когда выбрано хотя бы одно блюдо) и кнопки связи (на телефоне).
+       когда выбрано хотя бы одно блюдо).
        ============================================================ -->
   <div class="dock">
     <div class="cartbar" id="cartbar">
@@ -1685,11 +1658,6 @@
         <span id="cartSum"></span>
       </div>
       <button class="btn" type="button" id="cartOpen">Открыть заказ</button>
-    </div>
-
-    <div class="callbar">
-      <a class="btn" href="tel:+79142258441" data-track="click-call" data-track-title="Позвонить">Позвонить</a>
-      <a class="btn wa" href="https://wa.me/79142258441" target="_blank" rel="noopener" data-track="click-whatsapp" data-track-title="Написать в WhatsApp">WhatsApp</a>
     </div>
   </div>
 
