@@ -16,6 +16,7 @@
 
   Что где менять:
     • Цены, блюда, описания, вес  → блок «ДАННЫЕ МЕНЮ» (ищите: ДАННЫЕ МЕНЮ)
+    • Языки и переводы             → блок «ЯЗЫКИ» (ищите: const TEXT)
     • Адрес и часы работы          → блок «Контакты» (ищите: КОНТАКТЫ)
     • Цвета сайта                  → в CSS, в самом начале (ищите: ЦВЕТА)
     • Фотографии блюд              → папка img/, имя файла указано в данных меню
@@ -1348,6 +1349,88 @@
     }
 
 
+    /* ---------- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ ---------- */
+    .lang {
+      position: relative;
+      flex: none;
+    }
+
+    .flag {
+      flex: none;
+      width: 24px;
+      height: 14px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(128, 128, 128, .45);
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1.5px solid rgba(255, 255, 255, .3);
+      border-radius: 999px;
+      background: transparent;
+      color: #fff;
+      font: 500 14px "Golos Text", sans-serif;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--yel);
+    }
+
+    .lang-btn .caret {
+      font-size: 11px;
+      opacity: .8;
+    }
+
+    .lang-list {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      z-index: 40;
+      min-width: 180px;
+      margin: 0;
+      padding: 6px;
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+
+    .lang-list[hidden] {
+      display: none;
+    }
+
+    .lang-list button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: inherit;
+      font: 500 15px "Golos Text", sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lang-list button:hover {
+      background: var(--plate);
+    }
+
+    .lang-list .tick {
+      margin-left: auto;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+
     /* ---------- ОТМЕТКА «СЕЙЧАС ОТКРЫТО / ЗАКРЫТО» ---------- */
     .open-now {
       margin: 6px 0 0;
@@ -1419,13 +1502,44 @@
       }
 
       /* Шапка в две строки: сверху логотип, под ним меню */
+      /* Шапка на телефоне: сверху логотип и выбор языка, под ними меню */
       header .wrap {
         height: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 12px;
         padding-top: 8px;
         padding-bottom: 6px;
+      }
+
+      header .logo {
+        order: 1;
+      }
+
+      .lang {
+        order: 2;
+        margin-left: auto;
+      }
+
+      nav {
+        order: 3;
+      }
+
+      .lang-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      /* Две кнопки на главном экране остаются в одной строке */
+      .hero .actions {
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+
+      .hero .actions .btn {
+        padding: 13px 18px;
+        font-size: 15px;
+        white-space: nowrap;
       }
 
       nav {
@@ -1561,6 +1675,33 @@
 
 <body>
 
+  <!-- Флаги для переключателя языков (рисунки SVG, видны на любом устройстве) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="flag-ru" viewBox="0 0 50 30">
+        <rect width="50" height="10" fill="#ffffff"/>
+        <rect y="10" width="50" height="10" fill="#0039a6"/>
+        <rect y="20" width="50" height="10" fill="#d52b1e"/>
+      </symbol>
+      <symbol id="flag-vn" viewBox="0 0 50 30">
+        <rect width="50" height="30" fill="#da251d"/>
+        <polygon fill="#ffff00" points="25.00,6.00 27.02,12.22 33.56,12.22 28.27,16.06 30.29,22.28 25.00,18.44 19.71,22.28 21.73,16.06 16.44,12.22 22.98,12.22"/>
+      </symbol>
+      <symbol id="flag-gb" viewBox="0 0 50 30">
+        <clipPath id="gb-clip"><path d="M0 0h50v30H0z"/></clipPath>
+        <clipPath id="gb-cross"><path d="M25 15h25v15zM25 15v15H0zM25 15H0V0zM25 15V0h25z"/></clipPath>
+        <g clip-path="url(#gb-clip)">
+          <path d="M0 0h50v30H0z" fill="#012169"/>
+          <path d="M0 0l50 30M50 0L0 30" stroke="#ffffff" stroke-width="6"/>
+          <path d="M0 0l50 30M50 0L0 30" clip-path="url(#gb-cross)" stroke="#c8102e" stroke-width="4"/>
+          <path d="M25 0v30M0 15h50" stroke="#ffffff" stroke-width="10"/>
+          <path d="M25 0v30M0 15h50" stroke="#c8102e" stroke-width="6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+
   <!-- ==================== ШАПКА С МЕНЮ НАВИГАЦИИ ==================== -->
   <header>
     <div class="wrap">
@@ -1573,6 +1714,16 @@
         <a href="#pdf">Меню целиком</a>
         <a href="#contacts">Контакты</a>
       </nav>
+
+      <!-- Выбор языка (флаг рядом с названием языка; список создаёт скрипт) -->
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / Язык / Ngôn ngữ">
+          <svg class="flag" viewBox="0 0 50 30" aria-hidden="true"><use id="langFlag" href="#flag-ru"></use></svg>
+          <span id="langName"></span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="lang-list" id="langList" role="listbox" hidden></ul>
+      </div>
     </div>
   </header>
 
@@ -1587,7 +1738,7 @@
         <p>Кафе вьетнамской кухни в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.</p>
         <div class="actions">
           <a class="btn" href="#menu">Смотреть меню</a>
-          <a class="btn wa" href="https://wa.me/79142258441" target="_blank" rel="noopener" data-track="click-whatsapp" data-track-title="Написать в WhatsApp">Написать в WhatsApp</a>
+          <a class="btn wa" href="https://wa.me/79142258441" target="_blank" rel="noopener" data-track="click-whatsapp" data-track-title="Написать в WhatsApp">WhatsApp</a>
         </div>
       </div>
 
@@ -1694,7 +1845,7 @@
       <li><b>Если мы не можем выполнить заказ</b> (например, закончился продукт или кафе закрыто), мы сообщим вам и вернём предоплату полностью тем же способом, которым вы её внесли, в течение 3 рабочих дней.</li>
       <li><b>Если вы отказываетесь от заказа заранее.</b> Напишите нам в WhatsApp или позвоните не позднее чем за 1 час до выбранного времени получения. Если мы ещё не начали готовить, предоплата возвращается полностью в течение 3 рабочих дней.</li>
       <li><b>Если вы отказались позже или не пришли.</b> Если заказ уже готовился или приготовлен, из предоплаты удерживается только сумма фактически понесённых нами расходов на этот заказ (продукты и работа по приготовлению), но не больше суммы предоплаты. Остаток предоплаты, если он есть, мы возвращаем. Оплачивать остальную часть заказа при этом не нужно.</li>
-      <li><b>Если вы опаздываете,</b> предупредите нас. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение часа после выбранного времени, мы считаем, что вы отказались от заказа (см. пункт 5).</li>
+      <li><b>Если вы опаздываете,</b> предупредите нас. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение 30 минут после выбранного времени, мы считаем, что вы отказались от заказа (см. пункт 5).</li>
       <li><b>Вопросы по оплате и возврату:</b> WhatsApp и телефон +7 (914) 225-84-41.</li>
     </ol>
   </template>
@@ -1727,7 +1878,7 @@
         <details>
           <summary>Что делать, если я опаздываю?</summary>
           <div class="ans">
-            <p>Предупредите нас в WhatsApp или по телефону. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение часа после выбранного времени, мы считаем, что вы отказались от заказа (подробности в условиях возврата ниже).</p>
+            <p>Предупредите нас в WhatsApp или по телефону. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение 30 минут после выбранного времени, мы считаем, что вы отказались от заказа (подробности в условиях возврата ниже).</p>
           </div>
         </details>
 
@@ -2006,6 +2157,541 @@
 
 
   <!-- ============================================================
+       ЯЗЫКИ: РУССКИЙ / ENGLISH / TIẾNG VIỆT — ПЕРЕВОДЫ И ПЕРЕКЛЮЧАТЕЛЬ
+       ============================================================
+       Как это устроено:
+         • Страница написана по-русски: русский текст в HTML — это оригинал.
+         • Переводы лежат ниже в словаре TEXT: слева русский текст ИЗ HTML
+           (он должен совпадать буква в букву), справа перевод.
+           Если вы изменили русский текст на странице — измените его и
+           здесь, иначе этот кусок останется на русском в других языках.
+         • Тексты, которые подставляет скрипт (кнопки, подсказки, сообщение
+           для WhatsApp), лежат в словаре STR.
+         • Названия, описания и вес блюд переведены в данных меню (поля en и vi).
+         • Выбранный язык запоминается в браузере гостя. Ссылка вида
+           .../?lang=en сразу открывает сайт на нужном языке.
+       ============================================================ -->
+  <script>
+    const AUTO_DETECT_LANGUAGE = true;   // true — угадывать язык по настройкам телефона; false — всегда начинать с русского
+    const LANG_KEY = 'pho-lang';
+
+    // Языки (название пишется на самом языке, рядом — флаг страны)
+    const LANGS = [
+      { code: 'ru', name: 'Русский',    flag: 'flag-ru' },
+      { code: 'en', name: 'English',    flag: 'flag-gb' },
+      { code: 'vi', name: 'Tiếng Việt', flag: 'flag-vn' },
+    ];
+
+    // ---------- 1. ТЕКСТЫ, КОТОРЫЕ ПОДСТАВЛЯЕТ СКРИПТ ----------
+  const STR = {
+    ru: {
+      'dish.one': 'блюдо', 'dish.few': 'блюда', 'dish.many': 'блюд',
+      'day.today': 'сегодня', 'day.tomorrow': 'завтра',
+      'cart.add': 'Добавить', 'cart.minus': 'Убрать одну порцию', 'cart.plus': 'Добавить одну порцию',
+      'open.open': 'Сейчас открыто · до {close}',
+      'open.closedToday': 'Сейчас закрыто · откроемся сегодня в {open}',
+      'open.closedTomorrow': 'Сейчас закрыто · откроемся завтра в {open}',
+      'pickup.asap': 'как можно скорее',
+      'pickup.asapClosed': 'как можно скорее после открытия ({day} в {open})',
+      'pickup.errNone': 'Укажите время, к которому придёте.',
+      'pickup.errHours': 'Мы работаем с {open} до {close}. Выберите время в эти часы.',
+      'pickup.errPast': 'Это время уже прошло. Выберите более позднее.',
+      'pickup.atTime': 'в {time}',
+      'msg.hello': 'Здравствуйте! Хочу заказать с собой:',
+      'msg.total': 'Итого: {sum}',
+      'msg.prepay': 'Предоплата 50%: {prepay} (остаток {rest} — при получении)',
+      'msg.name': 'Имя: {name}',
+      'msg.pickup': 'Заберу: {when}',
+      'msg.terms': 'Условия предоплаты и возврата прочитал(а), согласен(на).',
+      'msg.note': 'Комментарий: {note}',
+      'msg.closed': '(Пишу, когда кафе закрыто. Жду подтверждения после открытия.)',
+      'form.closedNote': 'Сейчас кафе закрыто (работаем ежедневно с {open} до {close}). Заказ можно отправить уже сейчас: мы примем его после открытия, {day} в {open}.',
+      'form.agreeFirst': 'сначала отметьте согласие с условиями',
+      'form.closedHint': 'заказ примем после открытия, {day} в {open}',
+      'copy.btn': 'Скопировать номер', 'copy.done': 'Номер скопирован', 'copy.fail': 'Номер: {number}',
+      'type.any': 'Любые', 'type.beef': 'С говядиной', 'type.chicken': 'С курицей', 'type.shrimp': 'С креветками', 'type.nomeat': 'Без мяса',
+      'filter.all': 'Всё меню', 'filter.hit': 'Хиты',
+      'badge.hit': 'ХИТ', 'photo.soon': 'Фото скоро появится',
+      'found': 'Найдено блюд: {n}',
+      'nomeat.note': 'Подбор сделан по составу, указанному в меню. В блюдах могут быть рыбный соус и другие добавки, поэтому, если это важно (например, при вегетарианском питании), уточните состав у кафе по телефону.',
+      'empty.text': 'Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.', 'empty.reset': 'Сбросить фильтры',
+      'totop.menu': '↑ К меню', 'totop.top': '↑ Наверх',
+    },
+    en: {
+      'dish.one': 'dish', 'dish.few': 'dishes', 'dish.many': 'dishes',
+      'day.today': 'today', 'day.tomorrow': 'tomorrow',
+      'cart.add': 'Add', 'cart.minus': 'Remove one portion', 'cart.plus': 'Add one portion',
+      'open.open': 'Open now · until {close}',
+      'open.closedToday': 'Closed now · we open today at {open}',
+      'open.closedTomorrow': 'Closed now · we open tomorrow at {open}',
+      'pickup.asap': 'as soon as possible',
+      'pickup.asapClosed': 'as soon as possible after opening ({day} at {open})',
+      'pickup.errNone': 'Please enter the time you will arrive.',
+      'pickup.errHours': 'We are open from {open} to {close}. Please choose a time within these hours.',
+      'pickup.errPast': 'That time has already passed. Please choose a later one.',
+      'pickup.atTime': 'at {time}',
+      'msg.hello': 'Hello! I would like to order takeaway:',
+      'msg.total': 'Total: {sum}',
+      'msg.prepay': 'Prepayment 50%: {prepay} (the remaining {rest} on pickup)',
+      'msg.name': 'Name: {name}',
+      'msg.pickup': 'Pickup: {when}',
+      'msg.terms': 'I have read the prepayment and refund terms and agree.',
+      'msg.note': 'Comment: {note}',
+      'msg.closed': '(I am writing while the café is closed. I will wait for confirmation after opening.)',
+      'form.closedNote': 'The café is closed now (open daily from {open} to {close}). You can send your order right now: we will accept it after opening, {day} at {open}.',
+      'form.agreeFirst': 'first tick the agreement to the terms',
+      'form.closedHint': 'we will accept the order after opening, {day} at {open}',
+      'copy.btn': 'Copy number', 'copy.done': 'Number copied', 'copy.fail': 'Number: {number}',
+      'type.any': 'Any', 'type.beef': 'With beef', 'type.chicken': 'With chicken', 'type.shrimp': 'With shrimp', 'type.nomeat': 'Meat-free',
+      'filter.all': 'Full menu', 'filter.hit': 'Bestsellers',
+      'badge.hit': 'HIT', 'photo.soon': 'Photo coming soon',
+      'found': 'Dishes found: {n}',
+      'nomeat.note': 'The selection is based on the ingredients listed in the menu. Dishes may contain fish sauce and other additives, so if this matters to you (for example, on a vegetarian diet), please check the ingredients with the café by phone.',
+      'empty.text': 'Nothing found. Try another word or reset the filters.', 'empty.reset': 'Reset filters',
+      'totop.menu': '↑ To menu', 'totop.top': '↑ To top',
+      'cat.soups.title': 'Soups', 'cat.soups.chip': 'Soups',
+      'cat.national.title': 'National dishes', 'cat.national.chip': 'National dishes',
+      'cat.noodles.title': 'Fried noodles and pasta', 'cat.noodles.chip': 'Fried noodles',
+      'cat.rice.title': 'Fried rice', 'cat.rice.chip': 'Fried rice',
+      'cat.salads.title': 'Salads and snacks', 'cat.salads.chip': 'Salads and snacks',
+      'cat.drinks.title': 'Drinks', 'cat.drinks.chip': 'Drinks',
+    },
+    vi: {
+      'dish.one': 'món', 'dish.few': 'món', 'dish.many': 'món',
+      'day.today': 'hôm nay', 'day.tomorrow': 'ngày mai',
+      'cart.add': 'Thêm', 'cart.minus': 'Bớt một phần', 'cart.plus': 'Thêm một phần',
+      'open.open': 'Đang mở cửa · đến {close}',
+      'open.closedToday': 'Đang đóng cửa · mở cửa hôm nay lúc {open}',
+      'open.closedTomorrow': 'Đang đóng cửa · mở cửa ngày mai lúc {open}',
+      'pickup.asap': 'càng sớm càng tốt',
+      'pickup.asapClosed': 'càng sớm càng tốt sau khi mở cửa ({day} lúc {open})',
+      'pickup.errNone': 'Vui lòng nhập giờ bạn sẽ đến.',
+      'pickup.errHours': 'Quán mở cửa từ {open} đến {close}. Vui lòng chọn giờ trong khoảng này.',
+      'pickup.errPast': 'Giờ này đã qua. Vui lòng chọn giờ muộn hơn.',
+      'pickup.atTime': 'lúc {time}',
+      'msg.hello': 'Xin chào! Tôi muốn đặt món mang đi:',
+      'msg.total': 'Tổng cộng: {sum}',
+      'msg.prepay': 'Đặt cọc 50%: {prepay} (còn lại {rest} thanh toán khi nhận món)',
+      'msg.name': 'Tên: {name}',
+      'msg.pickup': 'Giờ nhận: {when}',
+      'msg.terms': 'Tôi đã đọc điều kiện đặt cọc và hoàn tiền và đồng ý.',
+      'msg.note': 'Ghi chú: {note}',
+      'msg.closed': '(Tôi nhắn khi quán đã đóng cửa. Tôi sẽ chờ xác nhận sau khi quán mở cửa.)',
+      'form.closedNote': 'Quán đang đóng cửa (mở cửa hằng ngày từ {open} đến {close}). Bạn có thể gửi đơn ngay bây giờ: chúng tôi sẽ nhận đơn sau khi mở cửa, {day} lúc {open}.',
+      'form.agreeFirst': 'trước hết hãy đánh dấu đồng ý với điều kiện',
+      'form.closedHint': 'chúng tôi sẽ nhận đơn sau khi mở cửa, {day} lúc {open}',
+      'copy.btn': 'Sao chép số', 'copy.done': 'Đã sao chép số', 'copy.fail': 'Số: {number}',
+      'type.any': 'Tất cả', 'type.beef': 'Có thịt bò', 'type.chicken': 'Có thịt gà', 'type.shrimp': 'Có tôm', 'type.nomeat': 'Không thịt',
+      'filter.all': 'Tất cả thực đơn', 'filter.hit': 'Món nổi bật',
+      'badge.hit': 'HOT', 'photo.soon': 'Ảnh sẽ sớm có',
+      'found': 'Số món tìm thấy: {n}',
+      'nomeat.note': 'Danh sách được chọn theo thành phần ghi trong thực đơn. Món ăn có thể chứa nước mắm và các phụ gia khác, vì vậy nếu điều này quan trọng với bạn (ví dụ khi ăn chay), hãy hỏi quán về thành phần qua điện thoại.',
+      'empty.text': 'Không tìm thấy gì. Hãy thử từ khác hoặc đặt lại bộ lọc.', 'empty.reset': 'Đặt lại bộ lọc',
+      'totop.menu': '↑ Lên thực đơn', 'totop.top': '↑ Lên đầu trang',
+      'cat.soups.title': 'Món nước', 'cat.soups.chip': 'Món nước',
+      'cat.national.title': 'Món đặc trưng', 'cat.national.chip': 'Món đặc trưng',
+      'cat.noodles.title': 'Mì, miến, phở và nui xào', 'cat.noodles.chip': 'Món xào',
+      'cat.rice.title': 'Cơm rang', 'cat.rice.chip': 'Cơm rang',
+      'cat.salads.title': 'Salad và đồ ăn vặt', 'cat.salads.chip': 'Salad và đồ ăn vặt',
+      'cat.drinks.title': 'Đồ uống', 'cat.drinks.chip': 'Đồ uống',
+    },
+  };
+
+    // ---------- 2. ПЕРЕВОДЫ ТЕКСТОВ СТРАНИЦЫ (ключ — русский текст) ----------
+    const TEXT = {
+      en: {
+        "Меню": "Menu",
+        "Как заказать": "How to order",
+        "Вопросы": "FAQ",
+        "О Вьетнаме": "About Vietnam",
+        "Меню целиком": "Full menu",
+        "Контакты": "Contacts",
+        "Фо Вьетнам": "Phở Vietnam",
+        "Кафе вьетнамской кухни в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.": "Vietnamese café in Yakutsk: hearty phở and bún soups, fried noodles, rice and crispy nem rolls.",
+        "Смотреть меню": "View menu",
+        "Написать в WhatsApp": "Message us on WhatsApp",
+        "Цены указаны в рублях. Выберите раздел или посмотрите хиты кафе.": "Prices are in roubles. Choose a section or see the café's bestsellers.",
+        "Заказывали у нас раньше?": "Ordered with us before?",
+        "Повторить прошлый заказ": "Repeat last order",
+        "Вид блюда": "Dish type",
+        "Доставки у нас нет: блюда можно заказать с собой по телефону или в WhatsApp и забрать в кафе. При заказе нужна предоплата 50%, остальное оплачивается при получении.": "We don't deliver: you can order food to take away by phone or on WhatsApp and pick it up at the café. A 50% prepayment is required when ordering; the rest is paid on pickup.",
+        "Выберите блюда": "Choose your dishes",
+        "Соберите заказ прямо в меню на сайте или просто решите, что хотите попробовать.": "Build your order right in the menu on this site, or just decide what you'd like to try.",
+        "Отправьте заказ": "Send your order",
+        "Отправьте его в WhatsApp или позвоните. Укажите, когда заберёте.": "Send it on WhatsApp or call us. Tell us when you will pick it up.",
+        "Внесите предоплату 50%": "Pay a 50% prepayment",
+        "Она подтверждает заказ. Переведите её по СБП на номер +7 (914) 225-84-41 (Т-Банк).": "It confirms your order. Transfer it via SBP to +7 (914) 225-84-41 (T-Bank).",
+        "Заберите в кафе": "Pick it up at the café",
+        "Остаток оплатите при получении. ТРК «Ураса Молл», 3 этаж, улица Автострада 50 лет Октября, 6.": "Pay the rest on pickup. Urasa Mall shopping centre, 3rd floor, Avtostrada 50 Let Oktyabrya street, 6.",
+        "Телефон и WhatsApp": "Phone and WhatsApp",
+        "<b>Оплата:</b> предоплата 50% по СБП на этот номер (Т-Банк), остальное при получении (наличные или карта)": "<b>Payment:</b> 50% prepayment via SBP to this number (T-Bank), the rest on pickup (cash or card)",
+        "Позвонить": "Call",
+        "Вопросы и ответы": "Questions and answers",
+        "Коротко о том, как заказать, оплатить и где нас найти.": "A quick guide to ordering, paying and finding us.",
+        "Как внести предоплату?": "How do I pay the prepayment?",
+        "Переведите 50% стоимости заказа по СБП на номер <b class=\"nowrap\">+7 (914) 225-84-41</b>, банк получателя: <span class=\"nowrap\">Т-Банк</span>. Сумма предоплаты показана в окне заказа, а номер там же можно скопировать одной кнопкой.": "Transfer 50% of the order total via SBP to <b class=\"nowrap\">+7 (914) 225-84-41</b>, recipient bank: <span class=\"nowrap\">T-Bank</span>. The prepayment amount is shown in the order window, and you can copy the number there with one button.",
+        "После перевода отправьте нам в WhatsApp скриншот или сообщите об оплате. Мы проверим перевод и подтвердим заказ.": "After the transfer, send us a screenshot on WhatsApp or tell us you have paid. We will check the transfer and confirm your order.",
+        "Как оформить заказ?": "How do I place an order?",
+        "Выберите блюда в меню кнопкой «Добавить», откройте заказ внизу экрана, укажите время получения и нажмите «Отправить в WhatsApp». Откроется чат с готовым сообщением: проверьте его и отправьте. Можно также позвонить по номеру +7 (914) 225-84-41.": "Choose dishes in the menu with the “Add” button, open your order at the bottom of the screen, set the pickup time and press “Send to WhatsApp”. A chat will open with a ready-made message: check it and send it. You can also call +7 (914) 225-84-41.",
+        "Что делать, если я опаздываю?": "What if I'm running late?",
+        "Предупредите нас в WhatsApp или по телефону. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение 30 минут после выбранного времени, мы считаем, что вы отказались от заказа (подробности в условиях возврата ниже).": "Let us know on WhatsApp or by phone. Dishes taste best right after cooking: if they wait for more than 30 minutes, taste and temperature may change. If you do not arrive and do not contact us within 30 minutes after the chosen time, we consider the order cancelled (details in the refund terms below).",
+        "Можно ли изменить или отменить заказ?": "Can I change or cancel my order?",
+        "Да. Напишите нам в WhatsApp или позвоните не позднее чем за 1 час до выбранного времени получения. Если мы ещё не начали готовить, изменим заказ или полностью вернём предоплату.": "Yes. Message us on WhatsApp or call no later than 1 hour before the chosen pickup time. If we have not started cooking yet, we will change the order or refund your prepayment in full.",
+        "Если заказ уже готовится, часть предоплаты может быть удержана в размере наших фактических расходов, подробности смотрите в условиях возврата ниже.": "If the order is already being prepared, part of the prepayment may be withheld to cover our actual costs; see the refund terms below for details.",
+        "Условия предоплаты и возврата": "Prepayment and refund terms",
+        "Где вас найти в торговом центре?": "Where can I find you in the shopping centre?",
+        "Мы на фуд-корте, на 3 этаже ТРК «Ураса Молл» (улица Автострада 50 лет Октября, 6). Поднимитесь на 3 этаж и найдите на фуд-корте кафе «Фо Вьетнам». Маршрут до торгового центра можно построить кнопкой в разделе «Контакты».": "We are in the food court on the 3rd floor of the Urasa Mall shopping centre (Avtostrada 50 Let Oktyabrya street, 6). Go up to the 3rd floor and look for the “Phở Vietnam” café in the food court. You can get directions to the shopping centre with the button in the “Contacts” section.",
+        "Есть ли доставка?": "Do you deliver?",
+        "Нет, доставки у нас нет. Заказ с собой нужно забрать в кафе. Можно заказать заранее по телефону или в WhatsApp.": "No, we do not deliver. Takeaway orders must be picked up at the café. You can order ahead by phone or on WhatsApp.",
+        "Как оплатить остаток при получении?": "How do I pay the rest on pickup?",
+        "Остаток (вторые 50%) оплачивается в кафе наличными или банковской картой.": "The rest (the other 50%) is paid at the café in cash or by bank card.",
+        "Когда вы работаете?": "What are your opening hours?",
+        "Ежедневно с 10:00 до 21:00.": "Every day from 10:00 to 21:00.",
+        "У меня аллергия или особые пожелания к еде": "I have an allergy or special dietary needs",
+        "Состав блюд указан в карточках меню, а фильтры и поиск помогают выбрать блюдо. Если у вас аллергия или особые пожелания, обязательно уточните состав у нас по телефону или в WhatsApp до того, как оформите заказ.": "Ingredients are listed on the menu cards, and the filters and search help you choose a dish. If you have an allergy or special requirements, please check the ingredients with us by phone or on WhatsApp before placing your order.",
+        "О Вьетнаме и вьетнамской кухне": "About Vietnam and Vietnamese cuisine",
+        "Немного о стране, откуда пришли блюда нашего меню.": "A little about the country where the dishes on our menu come from.",
+        "Вьетнам расположен в Юго-Восточной Азии и тянется вдоль побережья Южно-Китайского моря. Столица страны — Ханой, крупнейший город — Хошимин. Тёплый влажный климат и плодородные дельты рек дают вдоволь риса, свежей зелени, овощей и морепродуктов.": "Vietnam is in Southeast Asia and stretches along the coast of the South China Sea. The capital is Hanoi and the largest city is Ho Chi Minh City. The warm, humid climate and fertile river deltas provide plenty of rice, fresh herbs, vegetables and seafood.",
+        "Основа вьетнамской кухни — рис в разных видах: варёный, жареный, в форме лапши и тонкой бумаги для рулетов. К нему подают много свежих трав, ростки бобов, лайм и острый перец. Вкус строится на балансе кислого, сладкого, солёного, острого и горького, а главная приправа — рыбный соус.": "The foundation of Vietnamese cuisine is rice in many forms: boiled, fried, as noodles and as thin paper for rolls. It is served with plenty of fresh herbs, bean sprouts, lime and hot chilli. The flavour is built on a balance of sour, sweet, salty, spicy and bitter, and the main seasoning is fish sauce.",
+        "Самое известное блюдо — суп фо. Его родина — север страны, а настоящий фо держится на прозрачном бульоне, который варят на косточках много часов. Лапшу, мясо и зелень подают в большой миске, а соус, лайм и перец каждый добавляет по вкусу.": "The most famous dish is phở soup. It comes from the north of the country, and a real phở relies on a clear broth simmered on bones for many hours. The noodles, meat and herbs are served in a large bowl, and everyone adds sauce, lime and chilli to taste.",
+        "Столица": "Capital",
+        "Ханой": "Hanoi",
+        "Крупнейший город": "Largest city",
+        "Хошимин": "Ho Chi Minh City",
+        "Основа кухни": "Cuisine basics",
+        "Рис, рисовая лапша, свежая зелень, рыбный соус": "Rice, rice noodles, fresh herbs, fish sauce",
+        "Визитная карточка": "Signature dishes",
+        "Суп фо, бун ча, нэмы, летние рулеты гой куон": "Phở soup, bún chả, nem, gỏi cuốn summer rolls",
+        "Вьетнамский кофе": "Vietnamese coffee",
+        "Крепкий, фильтрованный, часто со сгущённым молоком": "Strong, filter-brewed, often with condensed milk",
+        "Север": "North",
+        "Сдержанные, нежные вкусы. Отсюда пришли фо, бун ча и ханойские нэмы.": "Restrained, delicate flavours. Phở, bún chả and Hanoi nem come from here.",
+        "Центр": "Centre",
+        "Более острая и насыщенная кухня с яркими специями.": "Spicier, richer cuisine with bright spices.",
+        "Юг": "South",
+        "Сладковатые вкусы, много свежей зелени, фруктов и кокосового молока.": "Sweetish flavours, lots of fresh herbs, fruit and coconut milk.",
+        "Страницы печатного меню кафе. Скачайте меню в PDF или посмотрите страницы ниже.": "Pages of the café's printed menu. Download the menu as a PDF or view the pages below.",
+        "Скачать меню (PDF)": "Download menu (PDF)",
+        "Как нас найти": "How to find us",
+        "Кафе вьетнамской кухни «Фо Вьетнам», город Якутск.": "Vietnamese café “Phở Vietnam”, Yakutsk.",
+        "Адрес": "Address",
+        "Якутск, ТРК «Ураса Молл», 3 этаж<br>улица Автострада 50 лет Октября, 6": "Yakutsk, Urasa Mall shopping centre, 3rd floor<br>Avtostrada 50 Let Oktyabrya street, 6",
+        "Часы работы": "Opening hours",
+        "Ежедневно с 10:00 до 21:00": "Every day from 10:00 to 21:00",
+        "Телефон": "Phone",
+        "Оплата": "Payment",
+        "Предоплата 50% по СБП на номер +7 (914) 225-84-41 (Т-Банк), остальное при получении: наличные или банковская карта": "50% prepayment via SBP to +7 (914) 225-84-41 (T-Bank), the rest on pickup: cash or bank card",
+        "Построить маршрут": "Get directions",
+        "Открыть в 2ГИС": "Open in 2GIS",
+        "Отзывы в 2ГИС": "Reviews on 2GIS",
+        "<b>Фо Вьетнам</b>ТРК «Ураса Молл», 3 этаж. Нажмите, чтобы открыть карту 2ГИС": "<b>Phở Vietnam</b>Urasa Mall, 3rd floor. Tap to open the 2GIS map",
+        "© Фо Вьетнам, Якутск. Вьетнамская кухня.": "© Phở Vietnam, Yakutsk. Vietnamese cuisine.",
+        "ООО «Вьетхан» · ИНН 1400046121 · ОГРН 1251400003381": "LLC “Vyetkhan” · INN 1400046121 · OGRN 1251400003381",
+        "Открыть заказ": "Open order",
+        "Ваш заказ": "Your order",
+        "Как вас зовут (необязательно)": "Your name (optional)",
+        "Когда заберёте": "When will you pick it up?",
+        "Как можно скорее": "As soon as possible",
+        "К определённому времени": "At a specific time",
+        "Комментарий к заказу (необязательно)": "Order comment (optional)",
+        "Итого": "Total",
+        "Предоплата 50%": "Prepayment 50%",
+        "При получении в кафе": "Due on pickup at the café",
+        "Как внести предоплату": "How to pay the prepayment",
+        "Переведите <span id=\"orderPrepayText\"></span> по СБП на номер <b class=\"nowrap\">+7 (914) 225-84-41</b>, банк получателя: <span class=\"nowrap\">Т-Банк</span>.": "Transfer <span id=\"orderPrepayText\"></span> via SBP to <b class=\"nowrap\">+7 (914) 225-84-41</b>, recipient bank: <span class=\"nowrap\">T-Bank</span>.",
+        "Скопировать номер": "Copy number",
+        "Для подтверждения заказа нужна предоплата 50%, остальное оплачивается при получении (наличными или картой). Доставки нет: заказ нужно забрать в кафе (ТРК «Ураса Молл», 3 этаж). Кнопка откроет WhatsApp с готовым сообщением: проверьте его и отправьте.": "To confirm your order, a 50% prepayment is required; the rest is paid on pickup (cash or card). We do not deliver: the order must be picked up at the café (Urasa Mall, 3rd floor). The button will open WhatsApp with a ready-made message: check it and send it.",
+        "Я ознакомился(ась) с условиями предоплаты и возврата и согласен(на) с ними": "I have read the prepayment and refund terms and agree to them",
+        "Отправить в WhatsApp<small id=\"orderSendHint\"></small>": "Send to WhatsApp<small id=\"orderSendHint\"></small>",
+        "Очистить заказ": "Clear order",
+        "Суп Фо Бо": "Phở Bò soup",
+        "Суп Том Ям": "Tom Yum soup",
+        "Поиск по меню: курица, лапша, креветки…": "Search the menu: chicken, noodles, shrimp…",
+        "Поиск по меню": "Search the menu",
+        "Меню, страница 1: супы, национальные блюда, жареная лапша": "Menu, page 1: soups, national dishes, fried noodles",
+        "Меню, страница 2: лапша, рис, салаты, напитки": "Menu, page 2: noodles, rice, salads, drinks",
+        "Открыть кафе «Фо Вьетнам» на карте 2ГИС": "Open the “Phở Vietnam” café on the 2GIS map",
+        "Закрыть": "Close",
+        "Например: Анна": "For example: Anna",
+        "Время получения заказа": "Pickup time",
+        "Например: без острого": "For example: not spicy",
+        "Фо Вьетнам — вьетнамская кухня в Якутске: меню, цены, адрес": "Phở Vietnam — Vietnamese cuisine in Yakutsk: menu, prices, address",
+      },
+      vi: {
+        "Меню": "Thực đơn",
+        "Как заказать": "Cách đặt món",
+        "Вопросы": "Hỏi đáp",
+        "О Вьетнаме": "Về Việt Nam",
+        "Меню целиком": "Thực đơn đầy đủ",
+        "Контакты": "Liên hệ",
+        "Фо Вьетнам": "Phở Vietnam",
+        "Кафе вьетнамской кухни в Якутске: наваристые супы фо и бун, жареная лапша, рис и хрустящие нэмы.": "Quán ăn Việt tại Yakutsk: phở và bún đậm đà, món xào, cơm rang và nem giòn.",
+        "Смотреть меню": "Xem thực đơn",
+        "Написать в WhatsApp": "Nhắn tin qua WhatsApp",
+        "Цены указаны в рублях. Выберите раздел или посмотрите хиты кафе.": "Giá tính bằng rúp. Chọn mục món hoặc xem các món được yêu thích của quán.",
+        "Заказывали у нас раньше?": "Bạn đã từng đặt món ở quán?",
+        "Повторить прошлый заказ": "Đặt lại đơn trước",
+        "Вид блюда": "Loại món",
+        "Доставки у нас нет: блюда можно заказать с собой по телефону или в WhatsApp и забрать в кафе. При заказе нужна предоплата 50%, остальное оплачивается при получении.": "Quán không giao hàng: bạn có thể đặt món mang đi qua điện thoại hoặc WhatsApp rồi đến quán lấy. Khi đặt cần đặt cọc 50%, phần còn lại thanh toán khi nhận món.",
+        "Выберите блюда": "Chọn món",
+        "Соберите заказ прямо в меню на сайте или просто решите, что хотите попробовать.": "Chọn món ngay trong thực đơn trên trang web, hoặc chỉ cần quyết định món bạn muốn thử.",
+        "Отправьте заказ": "Gửi đơn",
+        "Отправьте его в WhatsApp или позвоните. Укажите, когда заберёте.": "Gửi đơn qua WhatsApp hoặc gọi điện. Cho chúng tôi biết khi nào bạn đến lấy.",
+        "Внесите предоплату 50%": "Đặt cọc 50%",
+        "Она подтверждает заказ. Переведите её по СБП на номер +7 (914) 225-84-41 (Т-Банк).": "Khoản này xác nhận đơn của bạn. Chuyển khoản qua SBP đến số +7 (914) 225-84-41 (T-Bank).",
+        "Заберите в кафе": "Đến quán lấy món",
+        "Остаток оплатите при получении. ТРК «Ураса Молл», 3 этаж, улица Автострада 50 лет Октября, 6.": "Thanh toán phần còn lại khi nhận món. TTTM Urasa Mall, tầng 3, đường Avtostrada 50 Let Oktyabrya, số 6.",
+        "Телефон и WhatsApp": "Điện thoại và WhatsApp",
+        "<b>Оплата:</b> предоплата 50% по СБП на этот номер (Т-Банк), остальное при получении (наличные или карта)": "<b>Thanh toán:</b> đặt cọc 50% qua SBP đến số này (T-Bank), phần còn lại khi nhận món (tiền mặt hoặc thẻ)",
+        "Позвонить": "Gọi điện",
+        "Вопросы и ответы": "Hỏi đáp",
+        "Коротко о том, как заказать, оплатить и где нас найти.": "Tóm tắt về cách đặt món, thanh toán và cách tìm quán.",
+        "Как внести предоплату?": "Đặt cọc như thế nào?",
+        "Переведите 50% стоимости заказа по СБП на номер <b class=\"nowrap\">+7 (914) 225-84-41</b>, банк получателя: <span class=\"nowrap\">Т-Банк</span>. Сумма предоплаты показана в окне заказа, а номер там же можно скопировать одной кнопкой.": "Chuyển khoản 50% giá trị đơn qua SBP đến số <b class=\"nowrap\">+7 (914) 225-84-41</b>, ngân hàng nhận: <span class=\"nowrap\">T-Bank</span>. Số tiền đặt cọc hiển thị trong cửa sổ đơn hàng, và bạn có thể sao chép số điện thoại tại đó chỉ bằng một nút.",
+        "После перевода отправьте нам в WhatsApp скриншот или сообщите об оплате. Мы проверим перевод и подтвердим заказ.": "Sau khi chuyển khoản, hãy gửi ảnh chụp màn hình qua WhatsApp hoặc báo cho chúng tôi đã thanh toán. Chúng tôi sẽ kiểm tra giao dịch và xác nhận đơn.",
+        "Как оформить заказ?": "Làm sao để đặt món?",
+        "Выберите блюда в меню кнопкой «Добавить», откройте заказ внизу экрана, укажите время получения и нажмите «Отправить в WhatsApp». Откроется чат с готовым сообщением: проверьте его и отправьте. Можно также позвонить по номеру +7 (914) 225-84-41.": "Chọn món trong thực đơn bằng nút “Thêm”, mở đơn hàng ở cuối màn hình, chọn giờ nhận món và bấm “Gửi qua WhatsApp”. Cuộc trò chuyện sẽ mở với tin nhắn soạn sẵn: hãy kiểm tra và gửi đi. Bạn cũng có thể gọi số +7 (914) 225-84-41.",
+        "Что делать, если я опаздываю?": "Nếu tôi đến muộn thì sao?",
+        "Предупредите нас в WhatsApp или по телефону. Блюда вкуснее всего сразу после приготовления: при ожидании дольше 30 минут вкус и температура могут измениться. Если вы не пришли и не связались с нами в течение 30 минут после выбранного времени, мы считаем, что вы отказались от заказа (подробности в условиях возврата ниже).": "Hãy báo cho chúng tôi qua WhatsApp hoặc điện thoại. Món ăn ngon nhất ngay sau khi nấu: nếu chờ quá 30 phút, hương vị và nhiệt độ có thể thay đổi. Nếu bạn không đến và không liên hệ với chúng tôi trong vòng 30 phút sau giờ đã chọn, chúng tôi xem như bạn đã hủy đơn (chi tiết trong điều kiện hoàn tiền bên dưới).",
+        "Можно ли изменить или отменить заказ?": "Tôi có thể đổi hoặc hủy đơn không?",
+        "Да. Напишите нам в WhatsApp или позвоните не позднее чем за 1 час до выбранного времени получения. Если мы ещё не начали готовить, изменим заказ или полностью вернём предоплату.": "Được. Hãy nhắn cho chúng tôi qua WhatsApp hoặc gọi điện chậm nhất 1 giờ trước giờ nhận món đã chọn. Nếu chúng tôi chưa bắt đầu nấu, chúng tôi sẽ đổi đơn hoặc hoàn lại toàn bộ tiền đặt cọc.",
+        "Если заказ уже готовится, часть предоплаты может быть удержана в размере наших фактических расходов, подробности смотрите в условиях возврата ниже.": "Nếu đơn đã được chế biến, một phần tiền đặt cọc có thể được giữ lại bằng chi phí thực tế của chúng tôi; chi tiết xem trong điều kiện hoàn tiền bên dưới.",
+        "Условия предоплаты и возврата": "Điều kiện đặt cọc và hoàn tiền",
+        "Где вас найти в торговом центре?": "Tôi tìm quán ở đâu trong trung tâm thương mại?",
+        "Мы на фуд-корте, на 3 этаже ТРК «Ураса Молл» (улица Автострада 50 лет Октября, 6). Поднимитесь на 3 этаж и найдите на фуд-корте кафе «Фо Вьетнам». Маршрут до торгового центра можно построить кнопкой в разделе «Контакты».": "Chúng tôi ở khu ẩm thực (food court), tầng 3 của TTTM Urasa Mall (đường Avtostrada 50 Let Oktyabrya, số 6). Hãy lên tầng 3 và tìm quán “Phở Vietnam” trong khu ẩm thực. Bạn có thể chỉ đường đến trung tâm thương mại bằng nút trong mục “Liên hệ”.",
+        "Есть ли доставка?": "Quán có giao hàng không?",
+        "Нет, доставки у нас нет. Заказ с собой нужно забрать в кафе. Можно заказать заранее по телефону или в WhatsApp.": "Không, quán không giao hàng. Đơn mang đi cần đến quán lấy. Bạn có thể đặt trước qua điện thoại hoặc WhatsApp.",
+        "Как оплатить остаток при получении?": "Thanh toán phần còn lại khi nhận món như thế nào?",
+        "Остаток (вторые 50%) оплачивается в кафе наличными или банковской картой.": "Phần còn lại (50% còn lại) thanh toán tại quán bằng tiền mặt hoặc thẻ ngân hàng.",
+        "Когда вы работаете?": "Quán mở cửa lúc nào?",
+        "Ежедневно с 10:00 до 21:00.": "Hằng ngày từ 10:00 đến 21:00.",
+        "У меня аллергия или особые пожелания к еде": "Tôi bị dị ứng hoặc có yêu cầu đặc biệt về món ăn",
+        "Состав блюд указан в карточках меню, а фильтры и поиск помогают выбрать блюдо. Если у вас аллергия или особые пожелания, обязательно уточните состав у нас по телефону или в WhatsApp до того, как оформите заказ.": "Thành phần món ăn được ghi trên thẻ thực đơn, và bộ lọc cùng tìm kiếm giúp bạn chọn món. Nếu bạn bị dị ứng hoặc có yêu cầu đặc biệt, hãy hỏi chúng tôi về thành phần qua điện thoại hoặc WhatsApp trước khi đặt món.",
+        "О Вьетнаме и вьетнамской кухне": "Về Việt Nam và ẩm thực Việt Nam",
+        "Немного о стране, откуда пришли блюда нашего меню.": "Đôi nét về đất nước nơi các món trong thực đơn của chúng tôi xuất xứ.",
+        "Вьетнам расположен в Юго-Восточной Азии и тянется вдоль побережья Южно-Китайского моря. Столица страны — Ханой, крупнейший город — Хошимин. Тёплый влажный климат и плодородные дельты рек дают вдоволь риса, свежей зелени, овощей и морепродуктов.": "Việt Nam nằm ở Đông Nam Á và trải dài dọc bờ Biển Đông. Thủ đô là Hà Nội, thành phố lớn nhất là Thành phố Hồ Chí Minh. Khí hậu nóng ẩm và các đồng bằng châu thổ màu mỡ cung cấp nhiều gạo, rau thơm tươi, rau củ và hải sản.",
+        "Основа вьетнамской кухни — рис в разных видах: варёный, жареный, в форме лапши и тонкой бумаги для рулетов. К нему подают много свежих трав, ростки бобов, лайм и острый перец. Вкус строится на балансе кислого, сладкого, солёного, острого и горького, а главная приправа — рыбный соус.": "Nền tảng của ẩm thực Việt Nam là gạo dưới nhiều dạng: cơm, cơm rang, sợi bún – phở và bánh tráng mỏng để cuốn. Món ăn thường đi kèm nhiều rau thơm tươi, giá đỗ, chanh và ớt cay. Hương vị dựa trên sự cân bằng giữa chua, ngọt, mặn, cay và đắng, còn gia vị chính là nước mắm.",
+        "Самое известное блюдо — суп фо. Его родина — север страны, а настоящий фо держится на прозрачном бульоне, который варят на косточках много часов. Лапшу, мясо и зелень подают в большой миске, а соус, лайм и перец каждый добавляет по вкусу.": "Món nổi tiếng nhất là phở. Quê hương của phở là miền Bắc, và một tô phở đúng điệu có nước dùng trong được hầm từ xương nhiều giờ. Bánh phở, thịt và rau thơm được bày trong tô lớn, còn nước chấm, chanh và ớt mỗi người tự thêm theo khẩu vị.",
+        "Столица": "Thủ đô",
+        "Ханой": "Hà Nội",
+        "Крупнейший город": "Thành phố lớn nhất",
+        "Хошимин": "Thành phố Hồ Chí Minh",
+        "Основа кухни": "Nền tảng ẩm thực",
+        "Рис, рисовая лапша, свежая зелень, рыбный соус": "Gạo, bún và phở, rau thơm tươi, nước mắm",
+        "Визитная карточка": "Món đặc trưng",
+        "Суп фо, бун ча, нэмы, летние рулеты гой куон": "Phở, bún chả, nem, gỏi cuốn",
+        "Вьетнамский кофе": "Cà phê Việt Nam",
+        "Крепкий, фильтрованный, часто со сгущённым молоком": "Đậm, pha phin, thường uống với sữa đặc",
+        "Север": "Miền Bắc",
+        "Сдержанные, нежные вкусы. Отсюда пришли фо, бун ча и ханойские нэмы.": "Hương vị thanh nhẹ, tinh tế. Phở, bún chả và nem Hà Nội xuất phát từ đây.",
+        "Центр": "Miền Trung",
+        "Более острая и насыщенная кухня с яркими специями.": "Ẩm thực cay hơn, đậm đà với nhiều gia vị nồng.",
+        "Юг": "Miền Nam",
+        "Сладковатые вкусы, много свежей зелени, фруктов и кокосового молока.": "Vị hơi ngọt, nhiều rau thơm tươi, trái cây và nước cốt dừa.",
+        "Страницы печатного меню кафе. Скачайте меню в PDF или посмотрите страницы ниже.": "Các trang thực đơn in của quán. Tải thực đơn dạng PDF hoặc xem các trang bên dưới.",
+        "Скачать меню (PDF)": "Tải thực đơn (PDF)",
+        "Как нас найти": "Cách tìm quán",
+        "Кафе вьетнамской кухни «Фо Вьетнам», город Якутск.": "Quán ăn Việt “Phở Vietnam”, thành phố Yakutsk.",
+        "Адрес": "Địa chỉ",
+        "Якутск, ТРК «Ураса Молл», 3 этаж<br>улица Автострада 50 лет Октября, 6": "Yakutsk, TTTM Urasa Mall, tầng 3<br>đường Avtostrada 50 Let Oktyabrya, số 6",
+        "Часы работы": "Giờ mở cửa",
+        "Ежедневно с 10:00 до 21:00": "Hằng ngày từ 10:00 đến 21:00",
+        "Телефон": "Điện thoại",
+        "Оплата": "Thanh toán",
+        "Предоплата 50% по СБП на номер +7 (914) 225-84-41 (Т-Банк), остальное при получении: наличные или банковская карта": "Đặt cọc 50% qua SBP đến số +7 (914) 225-84-41 (T-Bank), phần còn lại khi nhận món: tiền mặt hoặc thẻ ngân hàng",
+        "Построить маршрут": "Chỉ đường",
+        "Открыть в 2ГИС": "Mở trong 2GIS",
+        "Отзывы в 2ГИС": "Đánh giá trên 2GIS",
+        "<b>Фо Вьетнам</b>ТРК «Ураса Молл», 3 этаж. Нажмите, чтобы открыть карту 2ГИС": "<b>Phở Vietnam</b>TTTM Urasa Mall, tầng 3. Bấm để mở bản đồ 2GIS",
+        "© Фо Вьетнам, Якутск. Вьетнамская кухня.": "© Phở Vietnam, Yakutsk. Ẩm thực Việt Nam.",
+        "ООО «Вьетхан» · ИНН 1400046121 · ОГРН 1251400003381": "Công ty TNHH «Vyetkhan» · INN 1400046121 · OGRN 1251400003381",
+        "Открыть заказ": "Mở đơn hàng",
+        "Ваш заказ": "Đơn hàng của bạn",
+        "Как вас зовут (необязательно)": "Tên của bạn (không bắt buộc)",
+        "Когда заберёте": "Khi nào bạn đến lấy?",
+        "Как можно скорее": "Càng sớm càng tốt",
+        "К определённому времени": "Vào giờ cụ thể",
+        "Комментарий к заказу (необязательно)": "Ghi chú cho đơn hàng (không bắt buộc)",
+        "Итого": "Tổng cộng",
+        "Предоплата 50%": "Đặt cọc 50%",
+        "При получении в кафе": "Thanh toán khi nhận tại quán",
+        "Как внести предоплату": "Cách đặt cọc",
+        "Переведите <span id=\"orderPrepayText\"></span> по СБП на номер <b class=\"nowrap\">+7 (914) 225-84-41</b>, банк получателя: <span class=\"nowrap\">Т-Банк</span>.": "Chuyển khoản <span id=\"orderPrepayText\"></span> qua SBP đến số <b class=\"nowrap\">+7 (914) 225-84-41</b>, ngân hàng nhận: <span class=\"nowrap\">T-Bank</span>.",
+        "Скопировать номер": "Sao chép số",
+        "Для подтверждения заказа нужна предоплата 50%, остальное оплачивается при получении (наличными или картой). Доставки нет: заказ нужно забрать в кафе (ТРК «Ураса Молл», 3 этаж). Кнопка откроет WhatsApp с готовым сообщением: проверьте его и отправьте.": "Để xác nhận đơn, cần đặt cọc 50%; phần còn lại thanh toán khi nhận món (tiền mặt hoặc thẻ). Quán không giao hàng: bạn cần đến quán lấy món (TTTM Urasa Mall, tầng 3). Nút này sẽ mở WhatsApp với tin nhắn soạn sẵn: hãy kiểm tra và gửi đi.",
+        "Я ознакомился(ась) с условиями предоплаты и возврата и согласен(на) с ними": "Tôi đã đọc điều kiện đặt cọc và hoàn tiền và đồng ý với các điều kiện đó",
+        "Отправить в WhatsApp<small id=\"orderSendHint\"></small>": "Gửi qua WhatsApp<small id=\"orderSendHint\"></small>",
+        "Очистить заказ": "Xóa đơn hàng",
+        "Суп Фо Бо": "Phở bò",
+        "Суп Том Ям": "Súp Tom Yum",
+        "Поиск по меню: курица, лапша, креветки…": "Tìm món: gà, mì, tôm…",
+        "Поиск по меню": "Tìm trong thực đơn",
+        "Меню, страница 1: супы, национальные блюда, жареная лапша": "Thực đơn, trang 1: súp, món đặc trưng, món xào",
+        "Меню, страница 2: лапша, рис, салаты, напитки": "Thực đơn, trang 2: mì, cơm, salad, đồ uống",
+        "Открыть кафе «Фо Вьетнам» на карте 2ГИС": "Mở quán “Phở Vietnam” trên bản đồ 2GIS",
+        "Закрыть": "Đóng",
+        "Например: Анна": "Ví dụ: Anna",
+        "Время получения заказа": "Giờ nhận món",
+        "Например: без острого": "Ví dụ: không cay",
+        "Фо Вьетнам — вьетнамская кухня в Якутске: меню, цены, адрес": "Phở Vietnam — ẩm thực Việt tại Yakutsk: thực đơn, giá, địa chỉ",
+      },
+    };
+
+    // Условия предоплаты и возврата (русский оригинал — в блоке termsTpl выше)
+    const TERMS = {
+      en: "<li><b>50% prepayment.</b> An order is accepted after you transfer 50% of its cost via SBP to +7 (914) 225-84-41 (T-Bank) and let us know on WhatsApp (a screenshot of the transfer is enough). You pay the rest on pickup, in cash or by card.</li>\n<li><b>We prepare your order specially for you.</b> Dishes are prepared for the pickup time you chose, so once the order is confirmed, ingredients and the cook's work are already spent on your order.</li>\n<li><b>If we cannot fulfil the order</b> (for example, an ingredient has run out or the café is closed), we will tell you and refund your prepayment in full by the same method you used to pay, within 3 working days.</li>\n<li><b>If you cancel in advance.</b> Message us on WhatsApp or call no later than 1 hour before the chosen pickup time. If we have not started cooking yet, the prepayment is refunded in full within 3 working days.</li>\n<li><b>If you cancel later or do not show up.</b> If the order has already been prepared or is being prepared, only the amount of our actual costs for this order (ingredients and cooking work) is withheld from the prepayment, but no more than the prepayment amount. We refund the remainder of the prepayment, if there is any. You do not need to pay the rest of the order.</li>\n<li><b>If you are running late,</b> let us know. Dishes taste best right after cooking: if they wait for more than 30 minutes, taste and temperature may change. If you do not arrive and do not contact us within 30 minutes after the chosen time, we consider that you have cancelled the order (see item 5).</li>\n<li><b>Questions about payment and refunds:</b> WhatsApp and phone +7 (914) 225-84-41.</li>",
+      vi: "<li><b>Đặt cọc 50%.</b> Đơn được nhận sau khi bạn chuyển 50% giá trị đơn qua SBP đến số +7 (914) 225-84-41 (T-Bank) và báo cho chúng tôi qua WhatsApp (chỉ cần gửi ảnh chụp màn hình giao dịch). Phần còn lại bạn thanh toán khi nhận món, bằng tiền mặt hoặc thẻ.</li>\n<li><b>Chúng tôi chế biến đơn riêng cho bạn.</b> Món ăn được chuẩn bị theo giờ nhận bạn đã chọn, vì vậy sau khi đơn được xác nhận, nguyên liệu và công sức của đầu bếp đã được dùng cho đơn của bạn.</li>\n<li><b>Nếu chúng tôi không thể thực hiện đơn</b> (ví dụ hết nguyên liệu hoặc quán đóng cửa), chúng tôi sẽ báo cho bạn và hoàn lại toàn bộ tiền đặt cọc theo cách bạn đã thanh toán, trong vòng 3 ngày làm việc.</li>\n<li><b>Nếu bạn hủy đơn trước.</b> Hãy nhắn cho chúng tôi qua WhatsApp hoặc gọi điện chậm nhất 1 giờ trước giờ nhận món đã chọn. Nếu chúng tôi chưa bắt đầu nấu, tiền đặt cọc được hoàn lại toàn bộ trong vòng 3 ngày làm việc.</li>\n<li><b>Nếu bạn hủy muộn hoặc không đến.</b> Nếu đơn đã được hoặc đang được chế biến, từ tiền đặt cọc chỉ giữ lại số tiền bằng chi phí thực tế của chúng tôi cho đơn này (nguyên liệu và công chế biến), nhưng không quá số tiền đặt cọc. Phần còn lại của tiền đặt cọc, nếu có, chúng tôi hoàn lại. Bạn không cần thanh toán phần còn lại của đơn.</li>\n<li><b>Nếu bạn đến muộn,</b> hãy báo cho chúng tôi. Món ăn ngon nhất ngay sau khi nấu: nếu chờ quá 30 phút, hương vị và nhiệt độ có thể thay đổi. Nếu bạn không đến và không liên hệ với chúng tôi trong vòng 30 phút sau giờ đã chọn, chúng tôi xem như bạn đã hủy đơn (xem mục 5).</li>\n<li><b>Câu hỏi về thanh toán và hoàn tiền:</b> WhatsApp và điện thoại +7 (914) 225-84-41.</li>",
+    };
+
+    // ---------- 3. ВЫБОР ЯЗЫКА ----------
+    function detectLang() {
+      const codes = LANGS.map(language => language.code);
+      try {
+        const fromUrl = new URLSearchParams(location.search).get('lang');
+        if (codes.includes(fromUrl)) return fromUrl;
+        const saved = localStorage.getItem(LANG_KEY);
+        if (codes.includes(saved)) return saved;
+      } catch (error) {}
+      if (AUTO_DETECT_LANGUAGE) {
+        for (const code of (navigator.languages || [navigator.language || 'ru'])) {
+          const short = String(code).slice(0, 2).toLowerCase();
+          if (codes.includes(short)) return short;
+        }
+      }
+      return 'ru';
+    }
+
+    let LANG = detectLang();
+
+    // Текст интерфейса по ключу: t('open.open', { close: '21:00' })
+    function t(key, vars) {
+      const text = (STR[LANG] && STR[LANG][key]) ?? STR.ru[key] ?? key;
+      return vars ? text.replace(/\{(\w+)\}/g, (match, name) => (vars[name] ?? match)) : text;
+    }
+
+    // Поле блюда на выбранном языке (если перевода нет — русский)
+    function itemField(item, field) {
+      if (LANG === 'ru') return item[field];
+      const translated = item[LANG];
+      return (translated && translated[field]) || item[field];
+    }
+    const itemName   = item => itemField(item, 'name');
+    const itemDesc   = item => itemField(item, 'description');
+    const itemWeight = item => itemField(item, 'weight');
+    const catTitle   = category => (LANG === 'ru' ? category.title : (STR[LANG]['cat.' + category.id + '.title'] || category.title));
+    const catChip    = category => (LANG === 'ru' ? category.chipLabel : (STR[LANG]['cat.' + category.id + '.chip'] || category.chipLabel));
+
+    // ---------- 4. ПЕРЕВОД СТАТИЧЕСКОГО ТЕКСТА СТРАНИЦЫ ----------
+    // Один раз находим на странице все русские тексты и запоминаем их оригиналы
+    const i18nRecords = [];
+    (function collectTexts() {
+      const INLINE = new Set(['B', 'STRONG', 'I', 'EM', 'BR', 'SPAN', 'A', 'SMALL']);
+      const hasRussian = text => /[А-Яа-яЁё]/.test(text);
+      const normalize = text => text.replace(/\s+/g, ' ').trim();
+
+      function walk(element) {
+        if (['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT'].includes(element.tagName)) return;
+        const texts = [...element.childNodes].filter(node => node.nodeType === 3 && hasRussian(node.nodeValue));
+        const children = [...element.children];
+
+        // Абзац с жирным словом или ссылкой внутри переводим целиком
+        if (texts.length && children.length && [...element.querySelectorAll('*')].every(child => INLINE.has(child.tagName))) {
+          i18nRecords.push({ kind: 'html', element, ru: normalize(element.innerHTML), original: element.innerHTML });
+          return;
+        }
+        texts.forEach(node => i18nRecords.push({ kind: 'text', node, ru: normalize(node.nodeValue), original: node.nodeValue,
+          lead: node.nodeValue.match(/^\s*/)[0], trail: node.nodeValue.match(/\s*$/)[0] }));
+        children.forEach(walk);
+      }
+      walk(document.body);
+
+      document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(element => {
+        ['placeholder', 'aria-label', 'alt', 'title'].forEach(attribute => {
+          const value = element.getAttribute(attribute);
+          if (value && hasRussian(value)) i18nRecords.push({ kind: 'attr', element, attribute, ru: value });
+        });
+      });
+    })();
+
+    const RU_TITLE = document.title;
+
+    function applyStatic(lang) {
+      const dictionary = TEXT[lang] || {};
+      for (const record of i18nRecords) {
+        const translated = lang === 'ru' ? undefined : dictionary[record.ru];
+        if (record.kind === 'html') record.element.innerHTML = translated ?? record.original;
+        else if (record.kind === 'text') record.node.nodeValue = translated === undefined ? record.original : record.lead + translated + record.trail;
+        else record.element.setAttribute(record.attribute, translated ?? record.ru);
+      }
+      document.title = (lang === 'ru' ? undefined : dictionary[RU_TITLE]) ?? RU_TITLE;
+    }
+
+    // Условия предоплаты и возврата: в окне заказа и в разделе вопросов
+    function fillTerms() {
+      document.querySelectorAll('[data-terms]').forEach(box => {
+        box.innerHTML = '';
+        if (LANG === 'ru') {
+          box.appendChild(document.getElementById('termsTpl').content.cloneNode(true));
+        } else {
+          const list = document.createElement('ol');
+          list.className = 'terms-list';
+          list.innerHTML = TERMS[LANG];
+          box.appendChild(list);
+        }
+      });
+    }
+
+    // ---------- 5. ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ В ШАПКЕ ----------
+    const langBox  = document.getElementById('lang');
+    const langBtn  = document.getElementById('langBtn');
+    const langList = document.getElementById('langList');
+
+    function flagSvg(flag) {
+      return `<svg class="flag" viewBox="0 0 50 30" aria-hidden="true"><use href="#${flag}"></use></svg>`;
+    }
+
+    function renderSwitcher() {
+      const current = LANGS.find(language => language.code === LANG);
+      document.getElementById('langFlag').setAttribute('href', '#' + current.flag);
+      document.getElementById('langName').textContent = current.name;
+      langList.innerHTML = LANGS.map(language => `<li role="option" aria-selected="${language.code === LANG}">
+        <button type="button" data-lang="${language.code}">${flagSvg(language.flag)}<span>${language.name}</span>${language.code === LANG ? '<span class="tick" aria-hidden="true">✓</span>' : ''}</button>
+      </li>`).join('');
+    }
+
+    function toggleLangList(open) {
+      langList.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    function setLang(code) {
+      LANG = code;
+      try { localStorage.setItem(LANG_KEY, code); } catch (error) {}
+      document.documentElement.lang = code;
+      applyStatic(code);
+      fillTerms();
+      renderSwitcher();
+      document.dispatchEvent(new CustomEvent('langchange'));   // остальные части страницы перерисовываются
+    }
+
+    langBtn.addEventListener('click', () => toggleLangList(langList.hidden));
+    langList.addEventListener('click', event => {
+      const button = event.target.closest('[data-lang]');
+      if (!button) return;
+      toggleLangList(false);
+      if (button.dataset.lang !== LANG) setLang(button.dataset.lang);
+    });
+    document.addEventListener('click', event => { if (!langBox.contains(event.target)) toggleLangList(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') toggleLangList(false); });
+
+    // Начальное состояние страницы
+    document.documentElement.lang = LANG;
+    if (LANG !== 'ru') applyStatic(LANG);
+    renderSwitcher();
+  </script>
+
+
+  <!-- ============================================================
        ДАННЫЕ МЕНЮ — ЗДЕСЬ МЕНЯЮТ БЛЮДА, ЦЕНЫ И ОПИСАНИЯ
        ============================================================
        Меню состоит из категорий. У каждой категории есть:
@@ -2030,6 +2716,8 @@
        него (не забудьте запятую в конце) и поменяйте значения.
        Как УДАЛИТЬ блюдо: удалите весь блок от { до }, включая запятую.
        Название блюда должно быть уникальным: по нему считается заказ.
+       Поля en и vi — переводы названия, описания и веса для английской и
+       вьетнамской версий сайта (если перевода нет, показывается русский текст).
        Кавычки в тексте не ставьте — они сломают данные.
        ============================================================ -->
   <script>
@@ -2048,6 +2736,8 @@
             photo: "img/sup-tom-yam.webp",
             hit: true,
             tags: ["shrimp"],
+            en: { name: "Tom Yum soup", description: "Broth, shrimp, squid, mushrooms, carrot, onion, coconut milk, rice", weight: "≈ 500 ml" },
+            vi: { name: "Súp Tom Yum", description: "Nước dùng, tôm, mực, nấm, cà rốt, hành tây, nước cốt dừa, cơm", weight: "≈ 500 ml" },
           },
           {
             name: "Суп Фо Бо",
@@ -2057,6 +2747,8 @@
             photo: "img/sup-fo-bo.webp",
             hit: true,
             tags: ["beef"],
+            en: { name: "Phở Bò (beef noodle soup)", description: "Rice noodles, beef, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Phở Bò", description: "Bánh phở, thịt bò, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Фо Бо Тай Лан",
@@ -2066,6 +2758,8 @@
             photo: "img/sup-fo-bo-tay-lan.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Phở Bò Tái Lăn (beef noodle soup, garlic-fried beef)", description: "Rice noodles, beef, fried in fish sauce with garlic, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Phở Bò Tái Lăn", description: "Bánh phở, thịt bò, xào với nước mắm và tỏi, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Фо Га",
@@ -2075,6 +2769,8 @@
             photo: "img/sup-fo-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Phở Gà (chicken noodle soup)", description: "Rice noodles, chicken fillet, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Phở Gà", description: "Bánh phở, thịt gà phi lê, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Фо Том",
@@ -2084,6 +2780,8 @@
             photo: "img/sup-fo-tom.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Phở Tôm (shrimp noodle soup)", description: "Rice noodles, shrimp, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Phở Tôm", description: "Bánh phở, tôm, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Бун Бо",
@@ -2093,6 +2791,8 @@
             photo: "img/sup-bun-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Bún Bò (beef vermicelli soup)", description: "Rice vermicelli, beef, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Bún Bò", description: "Bún, thịt bò, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Бун Бо Тай Лан",
@@ -2102,6 +2802,8 @@
             photo: "img/sup-bun-bo-tay-lan.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Bún Bò Tái Lăn (vermicelli soup, garlic-fried beef)", description: "Rice vermicelli, beef, fried in fish sauce with garlic, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Bún Bò Tái Lăn", description: "Bún, thịt bò, xào với nước mắm và tỏi, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Бун Га",
@@ -2111,6 +2813,8 @@
             photo: "img/sup-bun-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Bún Gà (chicken vermicelli soup)", description: "Rice vermicelli, chicken fillet, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Bún Gà", description: "Bún, thịt gà phi lê, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Бун Том",
@@ -2120,6 +2824,8 @@
             photo: "img/sup-bun-tom.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Bún Tôm (shrimp vermicelli soup)", description: "Rice vermicelli, shrimp, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Bún Tôm", description: "Bún, tôm, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Мьен Бо Тай Лан",
@@ -2129,6 +2835,8 @@
             photo: "img/sup-men-bo-tay-lan.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Miến Bò Tái Lăn (glass noodle soup, garlic-fried beef)", description: "Glass noodles, beef, fried in fish sauce with garlic, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Miến Bò Tái Lăn", description: "Miến, thịt bò, xào với nước mắm và tỏi, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Мьен Га",
@@ -2138,6 +2846,8 @@
             photo: "img/sup-men-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Miến Gà (chicken glass noodle soup)", description: "Glass noodles, chicken fillet, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Miến Gà", description: "Miến, thịt gà phi lê, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
           {
             name: "Суп Мьен Том",
@@ -2147,6 +2857,8 @@
             photo: "img/sup-men-tom.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Miến Tôm (shrimp glass noodle soup)", description: "Glass noodles, shrimp, beef broth, onion, spring onion, coriander, bean sprouts", weight: "≈ 800 ml" },
+            vi: { name: "Miến Tôm", description: "Miến, tôm, nước dùng bò, hành tây, hành lá, rau mùi, giá đỗ", weight: "≈ 800 ml" },
           },
         ],
       },
@@ -2165,6 +2877,8 @@
             photo: "img/bun-cha-khanoy.webp",
             hit: false,
             tags: [],
+            en: { name: "Bún Chả Hà Nội (grilled pork with vermicelli)", description: "Rice vermicelli, grilled pork, bean sprouts, lettuce, cucumber, sweet-and-sour sauce", weight: "" },
+            vi: { name: "Bún Chả Hà Nội", description: "Bún, thịt heo nướng, giá đỗ, xà lách, dưa leo, nước chấm chua ngọt", weight: "" },
           },
           {
             name: "Бун Нэм Ханой",
@@ -2174,6 +2888,8 @@
             photo: "img/bun-nem-khanoy.webp",
             hit: true,
             tags: [],
+            en: { name: "Bún Nem Hà Nội (vermicelli with fried spring rolls)", description: "Rice vermicelli, rice paper rolls (glass noodles, eggs, minced pork, vegetables, bean sprouts), cucumber, bean sprouts, sweet-and-sour sauce", weight: "" },
+            vi: { name: "Bún Nem Hà Nội", description: "Bún, nem cuốn bánh tráng (miến, trứng, thịt heo băm, rau củ, giá đỗ), dưa leo, giá đỗ, nước chấm chua ngọt", weight: "" },
           },
           {
             name: "Нэм Ханой",
@@ -2183,6 +2899,8 @@
             photo: "img/nem-khanoy.webp",
             hit: false,
             tags: [],
+            en: { name: "Nem Hà Nội (fried spring rolls)", description: "Rice paper rolls (glass noodles, eggs, minced pork, vegetables, bean sprouts), cucumber, sweet-and-sour sauce", weight: "" },
+            vi: { name: "Nem Hà Nội", description: "Nem cuốn bánh tráng (miến, trứng, thịt heo băm, rau củ, giá đỗ), dưa leo, nước chấm chua ngọt", weight: "" },
           },
           {
             name: "Гой Куон Том",
@@ -2192,6 +2910,8 @@
             photo: "img/goy-kuon-tom.webp",
             hit: true,
             tags: ["shrimp"],
+            en: { name: "Gỏi Cuốn Tôm (shrimp summer roll)", description: "Rice paper, rice vermicelli, shrimp, eggs, pork, vegetables, sweet-and-sour sauce", weight: "1 pc" },
+            vi: { name: "Gỏi Cuốn Tôm", description: "Bánh tráng, bún, tôm, trứng, thịt heo, rau củ, nước chấm chua ngọt", weight: "1 cái" },
           },
           {
             name: "Ком Суон Чуа Нгот",
@@ -2201,6 +2921,8 @@
             photo: "img/kom-suon-chua-ngot.webp",
             hit: true,
             tags: [],
+            en: { name: "Cơm Sườn Chua Ngọt (sweet-and-sour pork with rice)", description: "Boneless pork loin, fried in sweet-and-sour sauce, served with steamed rice and a salad of cabbage, cucumbers, bean sprouts", weight: "≈ 400 g" },
+            vi: { name: "Cơm Sườn Chua Ngọt", description: "Thịt thăn heo không xương, chiên với sốt chua ngọt, ăn kèm cơm trắng và salad bắp cải, dưa leo, giá đỗ", weight: "≈ 400 g" },
           },
           {
             name: "Бань Бао",
@@ -2210,6 +2932,8 @@
             photo: "img/ban-bao.webp",
             hit: true,
             tags: [],
+            en: { name: "Bánh Bao (steamed bun)", description: "Steamed bun filled with pork, mushrooms, glass noodles, chicken eggs, spring onion and coriander", weight: "≈ 130 g" },
+            vi: { name: "Bánh Bao", description: "Bánh bao hấp nhân thịt heo, nấm, miến, trứng gà, hành lá và rau mùi", weight: "≈ 130 g" },
           },
         ],
       },
@@ -2228,6 +2952,8 @@
             photo: "img/mi-tom-sao-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Mì Tôm Xào Bò (fried noodles with beef)", description: "Wheat noodles, beef, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Mì Tôm Xào Bò", description: "Mì, thịt bò, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Ми Том Сао Га",
@@ -2237,6 +2963,8 @@
             photo: "img/mi-tom-sao-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Mì Tôm Xào Gà (fried noodles with chicken)", description: "Wheat noodles, chicken, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Mì Tôm Xào Gà", description: "Mì, thịt gà, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Ми Том Сао Хай Шан",
@@ -2246,6 +2974,8 @@
             photo: "img/mi-tom-sao-khay-shan.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Mì Tôm Xào Hải Sản (fried noodles with seafood)", description: "Wheat noodles, shrimp, squid, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Mì Tôm Xào Hải Sản", description: "Mì, tôm, mực, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Мьен Сао Бо",
@@ -2255,6 +2985,8 @@
             photo: "img/men-sao-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Miến Xào Bò (fried glass noodles with beef)", description: "Glass noodles, beef, garlic, mushrooms, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Miến Xào Bò", description: "Miến, thịt bò, tỏi, nấm, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Мьен Сао Га",
@@ -2264,6 +2996,8 @@
             photo: "img/men-sao-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Miến Xào Gà (fried glass noodles with chicken)", description: "Glass noodles, chicken, garlic, mushrooms, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Miến Xào Gà", description: "Miến, thịt gà, tỏi, nấm, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Мьен Сао Хай Шан",
@@ -2273,6 +3007,8 @@
             photo: "img/men-sao-khay-shan.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Miến Xào Hải Sản (fried glass noodles with seafood)", description: "Glass noodles, shrimp, squid, garlic, mushrooms, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Miến Xào Hải Sản", description: "Miến, tôm, mực, tỏi, nấm, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Фо Сао Бо",
@@ -2282,6 +3018,8 @@
             photo: "img/fo-sao-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Phở Xào Bò (fried rice noodles with beef)", description: "Rice noodles, beef, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Phở Xào Bò", description: "Bánh phở, thịt bò, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Фо Сао Га",
@@ -2291,6 +3029,8 @@
             photo: "img/fo-sao-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Phở Xào Gà (fried rice noodles with chicken)", description: "Rice noodles, chicken, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Phở Xào Gà", description: "Bánh phở, thịt gà, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Фо Сао Хай Шан",
@@ -2300,6 +3040,8 @@
             photo: "img/fo-sao-khay-shan.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Phở Xào Hải Sản (fried rice noodles with seafood)", description: "Rice noodles, shrimp, squid, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Phở Xào Hải Sản", description: "Bánh phở, tôm, mực, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Нуй Сао Бо",
@@ -2309,6 +3051,8 @@
             photo: "img/nuy-sao-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Nui Xào Bò (fried pasta with beef)", description: "Elbow pasta, beef, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Nui Xào Bò", description: "Nui, thịt bò, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Нуй Сао Га",
@@ -2318,6 +3062,8 @@
             photo: "img/nuy-sao-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Nui Xào Gà (fried pasta with chicken)", description: "Elbow pasta, chicken, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Nui Xào Gà", description: "Nui, thịt gà, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Нуй Сао Хай Шан",
@@ -2327,6 +3073,8 @@
             photo: "img/nuy-sao-khay-shan.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Nui Xào Hải Sản (fried pasta with seafood)", description: "Elbow pasta, shrimp, squid, garlic, carrot, onion, spring onion, bean sprouts, Chinese cabbage, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Nui Xào Hải Sản", description: "Nui, tôm, mực, tỏi, cà rốt, hành tây, hành lá, giá đỗ, cải thảo, dưa leo", weight: "≈ 400 g" },
           },
         ],
       },
@@ -2345,6 +3093,8 @@
             photo: "img/kom-rang-chyng.webp",
             hit: false,
             tags: ["nomeat"],
+            en: { name: "Cơm Rang Trứng (egg fried rice)", description: "Fried rice, eggs, garlic, carrot, onion, spring onion, sweet corn, green peas, cucumber", weight: "≈ 350 g" },
+            vi: { name: "Cơm Rang Trứng", description: "Cơm rang, trứng, tỏi, cà rốt, hành tây, hành lá, bắp ngọt, đậu Hà Lan, dưa leo", weight: "≈ 350 g" },
           },
           {
             name: "Ком Ранг Бо",
@@ -2354,6 +3104,8 @@
             photo: "img/kom-rang-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Cơm Rang Bò (beef fried rice)", description: "Fried rice, eggs, beef, garlic, carrot, onion, spring onion, sweet corn, green peas, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Cơm Rang Bò", description: "Cơm rang, trứng, thịt bò, tỏi, cà rốt, hành tây, hành lá, bắp ngọt, đậu Hà Lan, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Ком Ранг Га",
@@ -2363,6 +3115,8 @@
             photo: "img/kom-rang-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Cơm Rang Gà (chicken fried rice)", description: "Fried rice, eggs, chicken, garlic, carrot, onion, spring onion, sweet corn, green peas, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Cơm Rang Gà", description: "Cơm rang, trứng, thịt gà, tỏi, cà rốt, hành tây, hành lá, bắp ngọt, đậu Hà Lan, dưa leo", weight: "≈ 400 g" },
           },
           {
             name: "Ком Ранг Хай Шан",
@@ -2372,6 +3126,8 @@
             photo: "img/kom-rang-khay-shan.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Cơm Rang Hải Sản (seafood fried rice)", description: "Fried rice, eggs, shrimp, squid, garlic, carrot, onion, spring onion, sweet corn, green peas, cucumber", weight: "≈ 400 g" },
+            vi: { name: "Cơm Rang Hải Sản", description: "Cơm rang, trứng, tôm, mực, tỏi, cà rốt, hành tây, hành lá, bắp ngọt, đậu Hà Lan, dưa leo", weight: "≈ 400 g" },
           },
         ],
       },
@@ -2390,6 +3146,8 @@
             photo: "img/salat-bo.webp",
             hit: false,
             tags: ["beef"],
+            en: { name: "Salad Bò (beef salad)", description: "Beef, carrot, cabbage, cucumber, onion, bean sprouts, coriander, sweet-and-sour sauce", weight: "≈ 400 g" },
+            vi: { name: "Salad Bò", description: "Thịt bò, cà rốt, bắp cải, dưa leo, hành tây, giá đỗ, rau mùi, nước chấm chua ngọt", weight: "≈ 400 g" },
           },
           {
             name: "Салат Га",
@@ -2399,6 +3157,8 @@
             photo: "img/salat-ga.webp",
             hit: false,
             tags: ["chicken"],
+            en: { name: "Salad Gà (chicken salad)", description: "Chicken, carrot, cabbage, cucumber, onion, bean sprouts, coriander, sweet-and-sour sauce", weight: "≈ 400 g" },
+            vi: { name: "Salad Gà", description: "Thịt gà, cà rốt, bắp cải, dưa leo, hành tây, giá đỗ, rau mùi, nước chấm chua ngọt", weight: "≈ 400 g" },
           },
           {
             name: "Фонг Том",
@@ -2408,6 +3168,8 @@
             photo: "img/fong-tom.webp",
             hit: false,
             tags: ["shrimp"],
+            en: { name: "Phồng Tôm (prawn crackers)", description: "Prawn crackers, 10 pcs", weight: "" },
+            vi: { name: "Bánh Phồng Tôm", description: "Bánh phồng tôm, 10 cái", weight: "" },
           },
         ],
       },
@@ -2426,6 +3188,8 @@
             photo: "img/mangovyy-smuzi.webp",
             hit: false,
             tags: [],
+            en: { name: "Mango smoothie", description: "Frozen mango, milk, condensed milk, sugar, ice", weight: "≈ 330 ml" },
+            vi: { name: "Sinh tố xoài", description: "Xoài đông lạnh, sữa, sữa đặc, đường, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Ананасовый смузи",
@@ -2435,6 +3199,8 @@
             photo: "img/ananasovyy-smuzi.webp",
             hit: false,
             tags: [],
+            en: { name: "Pineapple smoothie", description: "Frozen pineapple, milk, condensed milk, sugar, ice", weight: "≈ 330 ml" },
+            vi: { name: "Sinh tố dứa", description: "Dứa đông lạnh, sữa, sữa đặc, đường, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Авокадовый смузи",
@@ -2444,6 +3210,8 @@
             photo: "img/avokadovyy-smuzi.webp",
             hit: false,
             tags: [],
+            en: { name: "Avocado smoothie", description: "Frozen avocado, milk, condensed milk, sugar, ice", weight: "≈ 330 ml" },
+            vi: { name: "Sinh tố bơ", description: "Bơ đông lạnh, sữa, sữa đặc, đường, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Чай с шариками",
@@ -2453,6 +3221,8 @@
             photo: "img/chay-s-sharikami.webp",
             hit: false,
             tags: [],
+            en: { name: "Bubble tea", description: "Tea, milk powder, tapioca, sugar, ice", weight: "≈ 330 ml" },
+            vi: { name: "Trà sữa trân châu", description: "Trà, sữa bột, trân châu, đường, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Молочный кофе",
@@ -2462,6 +3232,8 @@
             photo: "img/molochnyy-kofe.webp",
             hit: false,
             tags: [],
+            en: { name: "Milk coffee", description: "Filter coffee, milk, condensed milk, ice", weight: "≈ 330 ml" },
+            vi: { name: "Cà phê sữa", description: "Cà phê pha phin, sữa, sữa đặc, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Вьетнамский кофе",
@@ -2471,6 +3243,8 @@
             photo: "img/vetnamskiy-kofe.webp",
             hit: false,
             tags: [],
+            en: { name: "Vietnamese filter coffee", description: "Filter coffee", weight: "" },
+            vi: { name: "Cà phê phin", description: "Cà phê pha phin", weight: "" },
           },
           {
             name: "Вьетнамский кофе 3 в 1",
@@ -2480,6 +3254,8 @@
             photo: "img/vetnamskiy-kofe-3-v-1.webp",
             hit: false,
             tags: [],
+            en: { name: "Vietnamese 3-in-1 coffee", description: "Trung Nguyen G7 3-in-1 coffee", weight: "≈ 200 ml" },
+            vi: { name: "Cà phê 3 trong 1", description: "Cà phê G7 3 trong 1 Trung Nguyên", weight: "≈ 200 ml" },
           },
           {
             name: "Вьетнамский кофе со льдом и молоком",
@@ -2489,6 +3265,8 @@
             photo: "img/vetnamskiy-kofe-so-ldom-i-molokom.webp",
             hit: false,
             tags: [],
+            en: { name: "Vietnamese iced milk coffee", description: "Trung Nguyen G7 3-in-1 coffee, milk, ice", weight: "≈ 330 ml" },
+            vi: { name: "Cà phê sữa đá", description: "Cà phê G7 3 trong 1 Trung Nguyên, sữa, đá", weight: "≈ 330 ml" },
           },
           {
             name: "Чёрный чай",
@@ -2498,6 +3276,8 @@
             photo: "img/chernyy-chay.webp",
             hit: false,
             tags: [],
+            en: { name: "Black tea", description: "Hot tea", weight: "≈ 330 ml" },
+            vi: { name: "Trà đen", description: "Trà nóng", weight: "≈ 330 ml" },
           },
           {
             name: "Зелёный чай",
@@ -2507,6 +3287,8 @@
             photo: "img/zelenyy-chay.webp",
             hit: false,
             tags: [],
+            en: { name: "Green tea", description: "Vietnamese Thai Nguyen green tea", weight: "≈ 330 ml" },
+            vi: { name: "Trà xanh", description: "Trà xanh Thái Nguyên của Việt Nam", weight: "≈ 330 ml" },
           },
           {
             name: "Чай ACTISÔ",
@@ -2516,6 +3298,8 @@
             photo: "img/chay-actis.webp",
             hit: false,
             tags: [],
+            en: { name: "Artichoke tea (Actiso)", description: "Vietnamese artichoke tea", weight: "≈ 330 ml" },
+            vi: { name: "Trà Actiso", description: "Trà atisô Việt Nam", weight: "≈ 330 ml" },
           },
         ],
       },
@@ -2560,8 +3344,8 @@
 
       const open = `${OPEN_HOUR}:00`, close = `${CLOSE_HOUR}:00`;
       const text = state.isOpen
-        ? `Сейчас открыто · до ${close}`
-        : (state.now < OPEN_HOUR * 60 ? `Сейчас закрыто · откроемся сегодня в ${open}` : `Сейчас закрыто · откроемся завтра в ${open}`);
+        ? t('open.open', { close })
+        : t(state.now < OPEN_HOUR * 60 ? 'open.closedToday' : 'open.closedTomorrow', { open });
 
       document.querySelectorAll('.js-open').forEach(element => {
         element.textContent = text;
@@ -2574,6 +3358,7 @@
 
     updateOpenStatus();
     setInterval(updateOpenStatus, 60000);   // обновляем раз в минуту
+    document.addEventListener('langchange', updateOpenStatus);   // и при смене языка
   </script>
 
 
@@ -2620,11 +3405,14 @@
 
     // «1 блюдо», «2 блюда», «5 блюд»
     function dishWord(n) {
-      const last = n % 10, lastTwo = n % 100;
-      if (lastTwo >= 11 && lastTwo <= 14) return 'блюд';
-      if (last === 1) return 'блюдо';
-      if (last >= 2 && last <= 4) return 'блюда';
-      return 'блюд';
+      if (LANG === 'ru') {
+        const last = n % 10, lastTwo = n % 100;
+        if (lastTwo >= 11 && lastTwo <= 14) return t('dish.many');
+        if (last === 1) return t('dish.one');
+        if (last >= 2 && last <= 4) return t('dish.few');
+        return t('dish.many');
+      }
+      return n === 1 ? t('dish.one') : t('dish.many');
     }
 
     function plainEscape(text) {
@@ -2636,12 +3424,12 @@
       const qty = cart[name] || 0;
       const encoded = encodeURIComponent(name);
       if (!qty) {
-        return `<button class="add" type="button" data-cart="plus" data-name="${encoded}">Добавить</button>`;
+        return `<button class="add" type="button" data-cart="plus" data-name="${encoded}">${t('cart.add')}</button>`;
       }
       return `<div class="stepper">
-        <button type="button" data-cart="minus" data-name="${encoded}" aria-label="Убрать одну порцию">−</button>
+        <button type="button" data-cart="minus" data-name="${encoded}" aria-label="${t('cart.minus')}">−</button>
         <b>${qty}</b>
-        <button type="button" data-cart="plus" data-name="${encoded}" aria-label="Добавить одну порцию">+</button>
+        <button type="button" data-cart="plus" data-name="${encoded}" aria-label="${t('cart.plus')}">+</button>
       </div>`;
     }
 
@@ -2663,50 +3451,52 @@
     // Когда гость заберёт заказ: { text: 'для сообщения', error: 'подсказка, если время неверное' }
     function getPickup() {
       const state = openState();   // null, если не удалось определить время Якутска
-      const dayWord = state ? (state.now < CLOSE_HOUR * 60 ? 'сегодня' : 'завтра') : '';
+      const dayWord = state ? (state.now < CLOSE_HOUR * 60 ? t('day.today') : t('day.tomorrow')) : '';
       const mode = document.querySelector('input[name="pickup"]:checked').value;
 
       if (mode === 'asap') {
         if (state && !state.isOpen) {
-          return { text: `как можно скорее после открытия (${dayWord} в ${OPEN_HOUR}:00)`, error: '' };
+          return { text: t('pickup.asapClosed', { day: dayWord, open: `${OPEN_HOUR}:00` }), error: '' };
         }
-        return { text: 'как можно скорее', error: '' };
+        return { text: t('pickup.asap'), error: '' };
       }
 
       const value = document.getElementById('pickupTime').value;
-      if (!value) return { text: '', error: 'Укажите время, к которому придёте.' };
+      if (!value) return { text: '', error: t('pickup.errNone') };
 
       const [hours, minutes] = value.split(':').map(Number);
       const chosen = hours * 60 + minutes;
       if (chosen < OPEN_HOUR * 60 || chosen > CLOSE_HOUR * 60) {
-        return { text: '', error: `Мы работаем с ${OPEN_HOUR}:00 до ${CLOSE_HOUR}:00. Выберите время в эти часы.` };
+        return { text: '', error: t('pickup.errHours', { open: `${OPEN_HOUR}:00`, close: `${CLOSE_HOUR}:00` }) };
       }
       if (state && state.isOpen && chosen <= state.now) {
-        return { text: '', error: 'Это время уже прошло. Выберите более позднее.' };
+        return { text: '', error: t('pickup.errPast') };
       }
-      return { text: `в ${value}${dayWord ? ` (${dayWord})` : ''}`, error: '' };
+      return { text: t('pickup.atTime', { time: value }) + (dayWord ? ` (${dayWord})` : ''), error: '' };
     }
 
     // Текст сообщения для WhatsApp
     function buildMessage() {
-      const lines = ['Здравствуйте! Хочу заказать с собой:'];
+      const lines = [t('msg.hello')];
       for (const [name, qty] of Object.entries(cart)) {
-        lines.push(`• ${name} × ${qty} — ${money(ITEMS.get(name).price * qty)}`);
+        // на русском языке название блюда как в меню, на других языках добавляем перевод в скобках
+        const label = LANG === 'ru' ? name : `${name} / ${itemName(ITEMS.get(name))}`;
+        lines.push(`• ${label} × ${qty} — ${money(ITEMS.get(name).price * qty)}`);
       }
-      lines.push(`Итого: ${money(cartTotal())}`);
-      lines.push(`Предоплата 50%: ${money(prepayAmount())} (остаток ${money(restAmount())} — при получении)`);
+      lines.push(t('msg.total', { sum: money(cartTotal()) }));
+      lines.push(t('msg.prepay', { prepay: money(prepayAmount()), rest: money(restAmount()) }));
 
       const guestName = document.getElementById('orderName').value.trim();
-      if (guestName) lines.push(`Имя: ${guestName}`);
+      if (guestName) lines.push(t('msg.name', { name: guestName }));
 
-      lines.push(`Заберу: ${getPickup().text}`);
-      lines.push('Условия предоплаты и возврата прочитал(а), согласен(на).');
+      lines.push(t('msg.pickup', { when: getPickup().text }));
+      lines.push(t('msg.terms'));
 
       const note = document.getElementById('orderNote').value.trim();
-      if (note) lines.push(`Комментарий: ${note}`);
+      if (note) lines.push(t('msg.note', { note }));
 
       const state = openState();
-      if (state && !state.isOpen) lines.push('(Пишу, когда кафе закрыто. Жду подтверждения после открытия.)');
+      if (state && !state.isOpen) lines.push(t('msg.closed'));
       return lines.join('\n');
     }
 
@@ -2714,7 +3504,7 @@
     function updateOrderForm() {
       const state = openState();
       const closed = !!state && !state.isOpen;
-      const dayWord = state && state.now < CLOSE_HOUR * 60 ? 'сегодня' : 'завтра';
+      const dayWord = state && state.now < CLOSE_HOUR * 60 ? t('day.today') : t('day.tomorrow');
       const pickup = getPickup();
 
       const hint = document.getElementById('pickupHint');
@@ -2724,12 +3514,12 @@
       const closedNote = document.getElementById('closedNote');
       closedNote.hidden = !closed;
       if (closed) {
-        closedNote.textContent = `Сейчас кафе закрыто (работаем ежедневно с ${OPEN_HOUR}:00 до ${CLOSE_HOUR}:00). Заказ можно отправить уже сейчас: мы примем его после открытия, ${dayWord} в ${OPEN_HOUR}:00.`;
+        closedNote.textContent = t('form.closedNote', { open: `${OPEN_HOUR}:00`, close: `${CLOSE_HOUR}:00`, day: dayWord });
       }
       const agreed = document.getElementById('termsAgree').checked;
       document.getElementById('orderSendHint').textContent = !agreed
-        ? 'сначала отметьте согласие с условиями'
-        : (closed ? `заказ примем после открытия, ${dayWord} в ${OPEN_HOUR}:00` : '');
+        ? t('form.agreeFirst')
+        : (closed ? t('form.closedHint', { day: dayWord, open: `${OPEN_HOUR}:00` }) : '');
 
       const send = document.getElementById('orderSend');
       if (pickup.error || cartCount() === 0 || !agreed) {
@@ -2761,7 +3551,7 @@
         const item = ITEMS.get(name);
         return `<div class="order-row">
           <div>
-            <div class="name">${plainEscape(name)}</div>
+            <div class="name">${plainEscape(itemName(item))}</div>
             <div class="each">${money(item.price)}</div>
           </div>
           <div class="qty" data-name="${encodeURIComponent(name)}">${qtyControlHtml(name)}</div>
@@ -2808,11 +3598,11 @@
       const number = '+79142258441';   // номер для предоплаты по СБП (Т-Банк)
       try {
         await navigator.clipboard.writeText(number);
-        button.textContent = 'Номер скопирован';
+        button.textContent = t('copy.done');
       } catch (error) {
-        button.textContent = 'Номер: ' + number;   // если копирование недоступно — показываем номер
+        button.textContent = t('copy.fail', { number });   // если копирование недоступно — показываем номер
       }
-      setTimeout(() => { button.textContent = 'Скопировать номер'; }, 2500);
+      setTimeout(() => { button.textContent = t('copy.btn'); }, 2500);
     };
 
     document.getElementById('dlgClose').onclick = () => orderDialog.close();
@@ -2832,6 +3622,14 @@
     });
     // когда кафе открывается или закрывается — обновляем подсказки
     document.addEventListener('openstatus', () => { if (orderDialog.open) updateOrderForm(); });
+
+    // При смене языка перерисовываем кнопки, полосу заказа и окно заказа
+    document.addEventListener('langchange', () => {
+      refreshQtyControls();
+      updateCartUi();
+      if (orderDialog.open) renderOrderWindow();
+      document.getElementById('copyPhone').textContent = t('copy.btn');
+    });
 
     document.getElementById('orderClear').onclick = () => {
       cart = {};
@@ -2873,7 +3671,7 @@
       const count = Object.values(last).reduce((sum, qty) => sum + qty, 0);
       const total = names.reduce((sum, name) => sum + ITEMS.get(name).price * last[name], 0);
       document.getElementById('repeatInfo').textContent =
-        `${count} ${dishWord(count)} · ${money(total)}: ` + names.map(name => `${name} × ${last[name]}`).join(', ');
+        `${count} ${dishWord(count)} · ${money(total)}: ` + names.map(name => `${itemName(ITEMS.get(name))} × ${last[name]}`).join(', ');
       box.hidden = false;
     }
 
@@ -2894,15 +3692,47 @@
       orderDialog.showModal();
     };
 
+    // ----- Очистка корзины после отправки заказа -----
+    // Когда гость нажал «Отправить в WhatsApp», открывается WhatsApp (новая вкладка или приложение).
+    // Как только гость вернулся на сайт, прошлый заказ из корзины удаляется,
+    // и можно выбирать блюда заново. Сам заказ остаётся в «Повторить прошлый заказ».
+    const SENT_KEY = 'pho-order-sent';
+    let orderSentPending = false;
+
+    function clearSentOrder() {
+      let sent = orderSentPending;
+      try { sent = sent || localStorage.getItem(SENT_KEY) === '1'; } catch (error) {}
+      if (!sent) return;
+
+      orderSentPending = false;
+      try { localStorage.removeItem(SENT_KEY); } catch (error) {}
+
+      cart = {};
+      saveCart();
+      refreshQtyControls();
+      document.getElementById('orderNote').value = '';
+      document.getElementById('termsAgree').checked = false;
+      if (orderDialog.open) orderDialog.close();
+      updateCartUi();
+    }
+
     // Запоминаем заказ в момент отправки (если кнопка активна)
     document.getElementById('orderSend').addEventListener('click', event => {
-      if (event.currentTarget.getAttribute('aria-disabled') !== 'true') saveLastOrder();
+      if (event.currentTarget.getAttribute('aria-disabled') === 'true') return;
+      saveLastOrder();
+      orderSentPending = true;
+      try { localStorage.setItem(SENT_KEY, '1'); } catch (error) {}   // пригодится, если страница перезагрузится
     });
 
-    // Вставляем текст условий (из шаблона выше) в окно заказа и в раздел вопросов
-    document.querySelectorAll('[data-terms]').forEach(box => {
-      box.appendChild(document.getElementById('termsTpl').content.cloneNode(true));
+    // Гость вернулся на вкладку или открыл сайт заново — очищаем отправленный заказ
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') clearSentOrder();
     });
+    window.addEventListener('pageshow', clearSentOrder);
+    clearSentOrder();
+
+    // Вставляем текст условий (из шаблона выше) в окно заказа и в раздел вопросов
+    fillTerms();
 
     updateCartUi();
   </script>
@@ -2924,24 +3754,24 @@
 
     // Кнопки «Вид блюда»
     const TYPE_FILTERS = [
-      { id: 'any',     label: 'Любые' },
-      { id: 'beef',    label: 'С говядиной' },
-      { id: 'chicken', label: 'С курицей' },
-      { id: 'shrimp',  label: 'С креветками' },
-      { id: 'nomeat',  label: 'Без мяса' },
+      { id: 'any',     key: 'type.any' },
+      { id: 'beef',    key: 'type.beef' },
+      { id: 'chicken', key: 'type.chicken' },
+      { id: 'shrimp',  key: 'type.shrimp' },
+      { id: 'nomeat',  key: 'type.nomeat' },
     ];
 
     // Слова, по которым поиск находит блюда с нужными метками
-    const TAG_WORDS = { beef: 'говядина', chicken: 'курица', shrimp: 'креветки', nomeat: 'без мяса' };
+    const TAG_WORDS = { beef: 'говядина beef bò', chicken: 'курица chicken gà', shrimp: 'креветки shrimp prawn tôm', nomeat: 'без мяса meatless vegetarian không thịt' };
 
     // Защита от случайных символов < и & в тексте
     function escapeHtml(text) {
       return text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     }
 
-    // Приводит текст к нижнему регистру, «ё» заменяет на «е»
+    // Приводит текст к нижнему регистру и убирает значки над буквами (ё → е, ở → o), чтобы «pho» находило «phở»
     function normalize(text) {
-      return text.toLowerCase().replace(/ё/g, 'е');
+      return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     }
 
     // Подходит ли блюдо под строку поиска (каждое слово запроса должно встретиться)
@@ -2949,7 +3779,7 @@
       const words = normalize(query).split(/[^a-zа-я0-9]+/).filter(Boolean);
       if (!words.length) return true;
 
-      const text = [item.name, item.description, ...(item.tags || []).map(tag => TAG_WORDS[tag] || '')].join(' ');
+      const text = [item.name, item.description, itemName(item), itemDesc(item), ...(item.tags || []).map(tag => TAG_WORDS[tag] || '')].join(' ');
       const tokens = normalize(text).split(/[^a-zа-я0-9]+/);
 
       // «курица» найдёт «курицы», «лапша» найдёт «лапши»: сравниваем начало слов
@@ -2967,21 +3797,21 @@
 
     // Создаёт HTML одной карточки блюда
     function renderCard(item) {
-      const hitBadge = item.hit ? '<span class="hit">ХИТ</span>' : '';
+      const hitBadge = item.hit ? `<span class="hit">${t('badge.hit')}</span>` : '';
 
       const photo = item.photo
-        ? `<div class="ph"><img src="${item.photo}" alt="${escapeHtml(item.name)}" width="480" height="480" loading="lazy" decoding="async"></div>`
-        : '<div class="ph ph0">Фото скоро появится</div>';
+        ? `<div class="ph"><img src="${item.photo}" alt="${escapeHtml(itemName(item))}" width="480" height="480" loading="lazy" decoding="async"></div>`
+        : `<div class="ph ph0">${t('photo.soon')}</div>`;
 
       return `
         <article class="card">
           ${hitBadge}
           ${photo}
           <div class="in">
-            <h3>${escapeHtml(item.name)}</h3>
-            <p>${escapeHtml(item.description)}</p>
+            <h3>${escapeHtml(itemName(item))}</h3>
+            <p>${escapeHtml(itemDesc(item))}</p>
             <div class="meta">
-              <span>${item.weight}</span>
+              <span>${itemWeight(item)}</span>
               <span class="price">${item.price} ₽</span>
             </div>
             <div class="qty" data-name="${encodeURIComponent(item.name)}">${qtyControlHtml(item.name)}</div>
@@ -3006,22 +3836,22 @@
           const items = category.items.filter(passes);
           if (!items.length) continue;
           found += items.length;
-          html += `<h3 class="cat">${category.title}</h3>`;
+          html += `<h3 class="cat">${catTitle(category)}</h3>`;
           html += `<div class="grid">${items.map(renderCard).join('')}</div>`;
         }
       }
 
       const filtering = currentType !== 'any' || query.trim() !== '';
-      let top = filtering && found ? `<p class="found">Найдено блюд: ${found}</p>` : '';
+      let top = filtering && found ? `<p class="found">${t('found', { n: found })}</p>` : '';
 
       if (currentType === 'nomeat' && found) {
-        top += '<p class="filter-note">Подбор сделан по составу, указанному в меню. В блюдах могут быть рыбный соус и другие добавки, поэтому, если это важно (например, при вегетарианском питании), уточните состав у кафе по телефону.</p>';
+        top += `<p class="filter-note">${t('nomeat.note')}</p>`;
       }
 
       if (!found) {
         html = `<div class="empty">
-          <p>Ничего не найдено. Попробуйте другое слово или сбросьте фильтры.</p>
-          <button class="btn" type="button" data-reset>Сбросить фильтры</button>
+          <p>${t('empty.text')}</p>
+          <button class="btn" type="button" data-reset>${t('empty.reset')}</button>
         </div>`;
       }
 
@@ -3036,20 +3866,24 @@
       });
     }
 
-    // Кнопки разделов: «Всё меню», «Хиты» и по одной на каждую категорию
-    const filters = [
-      { id: 'all', label: 'Всё меню' },
-      { id: 'hit', label: 'Хиты' },
-      ...MENU.map(category => ({ id: category.id, label: category.chipLabel })),
-    ];
+    // Кнопки разделов («Всё меню», «Хиты», по одной на категорию) и кнопки вида блюда
+    function buildFilterButtons() {
+      const filters = [
+        { id: 'all', label: t('filter.all') },
+        { id: 'hit', label: t('filter.hit') },
+        ...MENU.map(category => ({ id: category.id, label: catChip(category) })),
+      ];
 
-    chipsBox.innerHTML = filters
-      .map(filter => `<button data-filter="${filter.id}">${filter.label}</button>`)
-      .join('');
+      chipsBox.innerHTML = filters
+        .map(filter => `<button data-filter="${filter.id}">${filter.label}</button>`)
+        .join('');
 
-    typesBox.innerHTML = TYPE_FILTERS
-      .map(filter => `<button data-type="${filter.id}">${filter.label}</button>`)
-      .join('');
+      typesBox.innerHTML = TYPE_FILTERS
+        .map(filter => `<button data-type="${filter.id}">${t(filter.key)}</button>`)
+        .join('');
+    }
+
+    buildFilterButtons();
 
     chipsBox.onclick = event => {
       if (event.target.dataset.filter) {
@@ -3081,6 +3915,12 @@
     });
 
     renderMenu();
+
+    // При смене языка перерисовываем кнопки и карточки
+    document.addEventListener('langchange', () => {
+      buildFilterButtons();
+      renderMenu();
+    });
   </script>
 
 
@@ -3138,7 +3978,7 @@
            и создайте в Метрике цель с идентификатором «имя».
        ============================================================ -->
   <script>
-    const YANDEX_METRIKA_ID = 114865656;
+    const YANDEX_METRIKA_ID = 114894956;
 
     // Подключение счётчика Яндекс Метрики (стандартный код)
     (function (m, e, t, r, i, k, a) {
@@ -3184,11 +4024,11 @@
         const rect = menuSection.getBoundingClientRect();
         if (rect.top < -150 && rect.bottom > 300) {
           target = 'menu';
-          button.textContent = '↑ К меню';
+          button.textContent = t('totop.menu');
           button.hidden = false;
         } else if (window.scrollY > 900) {
           target = 'top';
-          button.textContent = '↑ Наверх';
+          button.textContent = t('totop.top');
           button.hidden = false;
         } else {
           button.hidden = true;
@@ -3202,6 +4042,7 @@
 
       window.addEventListener('scroll', updateToTop, { passive: true });
       updateToTop();
+      document.addEventListener('langchange', updateToTop);
     })();
   </script>
 
